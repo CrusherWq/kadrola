@@ -1,0 +1,30 @@
+name: Ilanlari guncelle ve yayinla
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 cek.py || echo "RSS alinamadi, depodaki ilanlar.json kullanilacak"
+      - run: mkdir _site && cp index.html ilanlar.json _site/
+      - run: if [ -f pdf.json ]; then cp pdf.json _site/; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: yayin
+        uses: actions/deploy-pages@v4
