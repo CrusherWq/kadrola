@@ -63,6 +63,10 @@ main{animation:rise .6s ease 1.7s both}
 @keyframes bye{to{opacity:0;visibility:hidden}}@keyframes pop{from{opacity:0;transform:translateY(34px) scale(.6)}}@keyframes line{from{transform:scaleX(0)}}@keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @media(prefers-reduced-motion:reduce){#splash{display:none}main,.secim{animation:none}}
 @media(max-width:640px){body{padding-bottom:80px}nav{position:fixed;inset:auto 0 0;background:#fff;box-shadow:0 -4px 20px #102a8314;justify-content:space-around;padding:10px 10px calc(10px + env(safe-area-inset-bottom));z-index:5}}
+.bilet{cursor:pointer}dialog.genis{width:min(760px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 0 0 auto;border-radius:24px 0 0 24px}
+.tablo{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px}.tablo td,.tablo th{font-size:13px;vertical-align:top;min-width:90px}.tablo th{background:#e8f1ff}
+#dlgBody .card{margin:8px 0;border:1px solid var(--line);box-shadow:none}#dlg>button{position:sticky;bottom:0;margin-top:12px}
+@media(max-width:640px){dialog.genis{border-radius:0}}
 </style>
 </head>
 <body>
@@ -194,7 +198,8 @@ const toast = m => { $('#toast').textContent = m; setTimeout(() => $('#toast').t
 const ERR = {'auth/unauthorized-domain':`Firebase > Authentication > Settings > Authorized domains bölümüne ${location.hostname} adresini ekle.`,'auth/popup-blocked':'Tarayıcı Google penceresini engelledi. Açılır pencerelere izin ver.','auth/operation-not-allowed':'Bu giriş yöntemi Firebase Authentication içinde kapalı.','auth/invalid-credential':'E-posta veya şifre hatalı.','auth/email-already-in-use':'Bu e-posta zaten kayıtlı.','auth/popup-closed-by-user':'Google penceresi kapatıldı.','permission-denied':'Veritabanı izin vermedi. Firestore kurallarının yayınlandığını kontrol et.','unavailable':'Veritabanına ulaşılamadı. Firebase’de Firestore Database oluşturduğundan emin ol.'};
 const fail = e => { const m = ERR[e.code] || e.message; const p = $('#dlg[open] .err'); p ? p.textContent = m : toast(m); };
 const run = p => Promise.resolve(p).catch(fail);
-const open = (html, m) => { mode = m; $('#dlgBody').innerHTML = html; dlg.open || dlg.showModal(); };
+let kadro = {}, metinler = {};
+const open = (html, m) => { mode = m; dlg.className = m === 'detail' ? 'genis' : ''; $('#dlgBody').innerHTML = html; dlg.open || dlg.showModal(); };
 const followed = id => me?.bookmarks?.[id] !== undefined;
 const band = min => me?.score == null || !min ? '' : me.score >= min + 2 ? 'Üst Bant' : me.score >= min - 2 ? 'Sınır Bant' : 'Yakın Takip';
 const delta = a => { const d = a.quota - a.prevQuota; return `<span class="${d>0?'up':d<0?'down':''}">${d>0?'▲ +'+d:d<0?'▼ '+d:'Değişmedi'}</span>`; };
@@ -207,7 +212,7 @@ function card(a, own, note) {
   const n = a.feed && a.full.toLocaleUpperCase('tr').match(/(?<![\d./-])(\d{1,3}(?:\.\d{3})+|\d{1,3})\s+(?:ADET\s+|KİŞİLİK\s+)?(?:SÖZLEŞMELİ|SÜREKLİ|UZMAN|MÜFETTİŞ)/)?.[1];
   if (a.feed) {
     const [, m, d] = a.date.split('-'), w = uygun(a);
-    return `<article class="bilet"><div class="kocan"><b>${esc(d)}</b><small>${AY[m - 1] || ''}</small>${me && n ? `<em>${n} kişi</em>` : ''}</div><div class="body"><small>${esc(baslik(a.institution))}</small><h3>${esc(baslik(a.title))}</h3><span class="tur">${esc(a.type)}</span>${w ? `<span class="chip">✓ İlanda “${esc(baslik(w))}” geçiyor</span>` : ''}${out(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => out(u, 'PDF '+(i+1))).join('') : ''}${foot.replace('</article>', '</div></article>')}`;
+    return `<article class="bilet" data-id="${esc(a.id)}"><div class="kocan"><b>${esc(d)}</b><small>${AY[m - 1] || ''}</small>${me && n ? `<em>${n} kişi</em>` : ''}</div><div class="body"><small>${esc(baslik(a.institution))}</small><h3>${esc(baslik(a.title))}</h3><span class="tur">${esc(a.type)}</span>${w ? `<span class="chip">✓ İlanda “${esc(baslik(w))}” geçiyor</span>` : ''}<button class="main" data-open="${esc(a.id)}">Ayrıntılar ve kadrolar</button>${out(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => out(u, 'PDF '+(i+1))).join('') : ''}${foot.replace('</article>', '</div></article>')}`;
   }
   return `<article class="card ${a.status==='archived'?'old':''}">
   <small>${esc(a.institution)}, ${esc(a.city)}${a.status==='archived'?' (arşiv)':''}</small>
@@ -288,7 +293,22 @@ function toggle(id) {
   run(api.saveUser({bookmarks:b}));
 }
 
+function ilanDetay(a) {
+  const k = kadro[a.link] || {}, n = a.full.match(/\d[\d.]*(?= (ADET )?(SÖZLEŞMELİ|SÜREKLİ|UZMAN|KİŞİLİK))/i)?.[0];
+  const tablolar = (k.tablolar || []).map(t => `<div class="tablo"><table>${t.map((r,i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`).join('');
+  const alt = (k.alt || []).map(o => `<div class="card">${Object.entries(o).map(([x,y]) => `<div><small>${esc(x.replace(/([a-zçğıöşü])([A-ZÇĞİÖŞÜ])/g, '$1 $2'))}</small>${esc(y)}</div>`).join('')}</div>`).join('');
+  const eski = data.filter(r => a.institution && r.institution && r.lastMinScore && (low(a.institution).includes(low(r.institution)) || low(r.institution).includes(low(a.institution))));
+  const link = (u, t) => safe(u) ? `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
+  open(`<small>${esc(baslik(a.institution))}</small><h2>${esc(baslik(a.title))}</h2><p><span class="tur">${esc(a.type)}</span> Tarih: ${esc(a.date.split('-').reverse().join('.'))}${n ? `, başlığa göre ${esc(n)} kişi` : ''}</p>
+  <div class="row">${link(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => link(u, 'PDF '+(i+1))).join('') : ''}<button data-bm="${esc(a.id)}">${followed(a.id) ? 'Takipte ✓' : 'Takibe Al'}</button></div>
+  ${!me ? '<p>Kadro tablolarını ve atama puanlarını görmek için üye olun.</p><button class="main" data-act="gateLogin">Giriş yap veya kayıt ol</button>' : `<h3>Kadrolar</h3>${tablolar + alt || '<p>Bu ilanın kadro tablosu henüz okunmadı. Resmî ilandan bakın.</p>'}
+  <h3>Geçmiş atama puanı</h3>${eski.length ? `<div class="tablo"><table><tr><th>Unvan</th><th>Dönem</th><th>En düşük puan</th><th>Kontenjan</th></tr>${eski.map(r => `<tr><td>${esc(r.title)}</td><td>${esc(r.period)}</td><td><b>${num(r.lastMinScore)}</b> ${band(r.lastMinScore)}</td><td>${num(r.quota)}</td></tr>`).join('')}</table></div>` : '<p>Bu bilgi ilanda yer almıyor ve elimizde bu kurum için kayıtlı bir puan yok. <a class="chip" href="https://www.osym.gov.tr" target="_blank" rel="noopener">ÖSYM sonuçlarına bak</a></p>'}
+  ${metinler[a.link] ? `<details><summary>İlan metni</summary><p>${esc(metinler[a.link].slice(0, 4000))}</p></details>` : ''}`}`, 'detail');
+  dlg.scrollTop = 0;
+}
+
 function detail(a) {
+  if (a.feed) return ilanDetay(a);
   const pct = a.prevQuota ? Math.round((a.quota - a.prevQuota) / a.prevQuota * 100) : 0;
   open(`<h2>${esc(a.title)}</h2><small>${esc(a.institution)}, ${esc(a.city)}. Dönem: ${esc(a.period)}</small>
   <p>${esc(a.notes)}</p><table><tr><th></th><th>Önceki</th><th>Güncel</th></tr><tr><td>Kontenjan</td><td>${num(a.prevQuota)}</td><td>${num(a.quota)} (%${pct})</td></tr></table>
@@ -299,9 +319,11 @@ function detail(a) {
 }
 
 document.addEventListener('click', e => {
+  const kart = e.target.closest('.bilet');
+  if (kart && !e.target.closest('button,a,textarea')) return detail(pool().find(x => x.id === kart.dataset.id));
   const t = e.target.closest('button'); if (!t) return;
-  const d = t.dataset, a = data.find(x => x.id === (d.open || d.edit || d.arch || d.del));
-  if (d.bm) toggle(d.bm);
+  const d = t.dataset, a = pool().find(x => x.id === (d.open || d.edit || d.arch || d.del));
+  if (d.bm) { if (me && t.closest('#dlg')) t.textContent = followed(d.bm) ? 'Takibe Al' : 'Takipte ✓'; toggle(d.bm); }
   else if (d.open) detail(a);
   else if (d.tab) { tab = d.tab; renderPanel(); }
   else if (d.note) run(api.saveUser({bookmarks:{...me.bookmarks, [d.note]:document.getElementById('n-'+d.note).value}})).then(() => toast('Not kaydedildi'));
@@ -384,7 +406,8 @@ const setFeed = (list, info) => {
     return {feed:true, full:x.title, id:x.link.split('=').pop(), institution:rest.length ? first : '', title:rest.join(' - ') || first, type:x.type, date:x.date, link:x.link, status:'active'}; });
   $('#iInfo').textContent = info; render();
 };
-fetch('icerik.json', {cache:'no-store'}).then(r => r.json()).then(j => { ic = Object.fromEntries(Object.entries(j).map(([k, v]) => [k, v.toLocaleUpperCase('tr')])); render(); }).catch(() => {});
+fetch('kadro.json', {cache:'no-store'}).then(r => r.json()).then(j => { kadro = j; }).catch(() => {});
+fetch('icerik.json', {cache:'no-store'}).then(r => r.json()).then(j => { metinler = j; ic = Object.fromEntries(Object.entries(j).map(([k, v]) => [k, v.toLocaleUpperCase('tr')])); render(); }).catch(() => {});
 fetch('pdf.json', {cache:'no-store'}).then(r => r.json()).then(j => { pdfs = j; render(); }).catch(() => {});
 fetch('ilanlar.json', {cache:'no-store'}).then(r => r.json())
   .then(j => setFeed(j.items, `Kaynak: Kariyer Kapısı. ${j.items.length} ilan, son güncelleme ${new Date(j.updated).toLocaleString('tr-TR')}`))
