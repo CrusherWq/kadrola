@@ -110,6 +110,7 @@ main{animation:rise .6s ease 1.7s both}
 <section id="home">
 <div class="hero"><h1><span id="say">0</span> ilan seni bekliyor</h1><small id="iInfo">İlanlar yükleniyor</small>
 <input id="q" type="search" placeholder="Kurum, unvan ya da bölüm ara" aria-label="Ara"></div>
+<div class="chips" id="duzey"></div>
 <div class="chips" id="chips"></div>
 <div class="filters"><select id="fType" aria-label="İlan türü"></select><select id="fLevel" aria-label="Mezuniyet"></select><select id="fBranch" aria-label="Branş"></select><select id="fCity" aria-label="Şehir"></select><select id="fInst" aria-label="Kurum"></select></div>
 <div class="ad" data-size="Yatay banner">Reklam</div>
@@ -207,14 +208,29 @@ const ALAN = {'Mühendislik':['MÜHENDİS'], 'Bilişim':['BİLİŞİM PERSONEL',
 let ic = {}, alan = '';
 const up = a => (a.full || a.title).toLocaleUpperCase('tr');
 const bul = (a, words) => words.find(w => up(a).includes(w) || (ic[a.link] || '').includes(w) || (bilgi(a)?.k.join(' ') || '').toLocaleUpperCase('tr').includes(w));
+const BUYUK = t => t.toLocaleUpperCase('tr');
+const lisansIster = a => /MÜHENDİS|MÜFETTİŞ|UZMAN YARDIMCI|KONTROLÖR/.test(up(a));
+const kelimeler = () => { const k = BUYUK((me.keyword || '').trim()); return [...(ALAN[me.branch] || []), ...(k.length > 2 ? [k] : [])]; };
+const uyanKadro = (b, lv, ws) => b.k.find(([u,,d]) => (d ? d === lv : b.kpss === 'yok' && b.ogr.includes(lv)) && ws.some(w => BUYUK(u).includes(w)))?.[0] || '';
 function uygun(a) {
   if (!me?.branch) return '';
   if (!a.feed) return a.educationLevel === me.educationLevel && low(a.branch) === low(me.branch) ? a.branch : '';
-  if (me.educationLevel !== 'Lisans' && /MÜHENDİS|MÜFETTİŞ|UZMAN YARDIMCI|KONTROLÖR/.test(up(a))) return '';
-  const bb = bilgi(a);
-  if (bb && bb.kpss !== 'yok' && !bb.ogr.includes(me.educationLevel?.[0])) return '';
-  const k = (me.keyword || '').trim().toLocaleUpperCase('tr');
-  return bul(a, [...(ALAN[me.branch] || []), ...(k.length > 2 ? [k] : [])]) || '';
+  const lv = me.educationLevel?.[0], b = bilgi(a);
+  if (b) return uyanKadro(b, lv, kelimeler());
+  return lisansIster(a) && lv === 'L' ? bul(a, kelimeler()) || '' : '';
+}
+function belki(a) {
+  if (!me?.branch || !a.feed || uygun(a)) return false;
+  const lv = me.educationLevel?.[0], b = bilgi(a), ws = kelimeler();
+  if (b) return b.k.some(([u,,d]) => !d && b.ogr.includes(lv) && ws.some(w => BUYUK(u).includes(w)));
+  return !(lisansIster(a) && lv !== 'L') && !!bul(a, ws);
+}
+let duz = '';
+function uyar(a) {
+  const b = bilgi(a);
+  if (b) return b.k.some(([u,,d]) => (!duz || d === duz || (!d && b.ogr.includes(duz))) && (!alan || ALAN[alan].some(w => BUYUK(u).includes(w))));
+  const dz = a.feed ? (lisansIster(a) ? 'L' : '') : a.educationLevel?.[0];
+  return (!duz || dz === duz) && (!alan || !!bul(a, ALAN[alan]));
 }
 const genel = a => a.feed && !ic[a.link] && !bilgi(a) && !uygun(a) && !bul(a, Object.values(ALAN).flat());
 const AY = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
@@ -237,7 +253,7 @@ function card(a, own, note) {
   const n = a.feed && a.full.toLocaleUpperCase('tr').match(/(?<![\d./-])(\d{1,3}(?:\.\d{3})+|\d{1,3})\s+(?:ADET\s+|KİŞİLİK\s+)?(?:SÖZLEŞMELİ|SÜREKLİ|UZMAN|MÜFETTİŞ)/)?.[1];
   if (a.feed) {
     const [, m, d] = a.date.split('-'), w = uygun(a);
-    return `<article class="bilet ${kalan(a) === 'Süre doldu' ? 'old' : ''}" data-id="${esc(a.id)}"><div class="kocan"><b>${esc(d)}</b><small>${AY[m - 1] || ''}</small>${me && n ? `<em>${n} kişi</em>` : ''}</div><div class="body"><small>${esc(baslik(a.institution))}</small><h3>${esc(baslik(a.title))}</h3><span class="tur">${esc(a.type)}</span>${rozet(a)}${bilgi(a) ? `<small><b>Kadrolar:</b> ${esc(bilgi(a).k.map(x => x[0]).join(', '))}<br>Son başvuru: ${bilgi(a).son}</small>` : ''}${w ? `<span class="chip">✓ İlanda “${esc(baslik(w))}” geçiyor</span>` : ''}<button class="main" data-open="${esc(a.id)}">Ayrıntılar ve kadrolar</button>${out(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => out(u, 'PDF '+(i+1))).join('') : ''}${foot.replace('</article>', '</div></article>')}`;
+    return `<article class="bilet ${kalan(a) === 'Süre doldu' ? 'old' : ''}" data-id="${esc(a.id)}"><div class="kocan"><b>${esc(d)}</b><small>${AY[m - 1] || ''}</small>${me && n ? `<em>${n} kişi</em>` : ''}</div><div class="body"><small>${esc(baslik(a.institution))}</small><h3>${esc(baslik(a.title))}</h3><span class="tur">${esc(a.type)}</span>${rozet(a)}${bilgi(a) ? `<small><b>Kadrolar:</b> ${esc(bilgi(a).k.map(x => x[0]).join(', '))}<br>Son başvuru: ${bilgi(a).son}</small>` : ''}${w ? `<span class="chip">✓ Sana uygun: ${esc(bilgi(a) ? w : baslik(w))}</span>` : ''}<button class="main" data-open="${esc(a.id)}">Ayrıntılar ve kadrolar</button>${out(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => out(u, 'PDF '+(i+1))).join('') : ''}${foot.replace('</article>', '</div></article>')}`;
   }
   return `<article class="card ${a.status==='archived'?'old':''}">
   <small>${esc(a.institution)}, ${esc(a.city)}${a.status==='archived'?' (arşiv)':''}</small>
@@ -257,8 +273,9 @@ function fillFilters() {
 }
 function renderList() {
   const q = low($('#q').value);
-  const list = sorted(pool()).filter(a => FILTERS.every(([id,k]) => !$('#'+id).value || a[k] === $('#'+id).value) && low([a.institution,a.title,a.branch,a.city,a.type,ic[a.link]].join(' ')).includes(q) && (!alan || bul(a, ALAN[alan])));
+  const list = sorted(pool()).filter(a => FILTERS.every(([id,k]) => !$('#'+id).value || a[k] === $('#'+id).value) && low([a.institution,a.title,a.branch,a.city,a.type,ic[a.link]].join(' ')).includes(q) && uyar(a));
   $('#say').textContent = list.length;
+  $('#duzey').innerHTML = [['','Tüm düzeyler'],['O','Lise'],['Ö','Ön lisans'],['L','Lisans']].map(([k,t]) => `<button class="${duz===k?'main':''}" data-duz="${k}">${t}</button>`).join('');
   $('#chips').innerHTML = ['', ...Object.keys(ALAN).filter(k => pool().some(a => bul(a, ALAN[k])))].map(k => `<button class="${alan===k?'main':''}" data-alan="${k}">${k || 'Tümü'}</button>`).join('');
   $('#list').innerHTML = list.map((a,i) => card(a) + (i%5===4 ? '<aside class="card ad" data-size="Doğal reklam, her 5 kartta bir">Sponsorlu / Duyuru</aside>' : '')).join('') || '<p>Eşleşen kadro yok. Filtreleri değiştirin.</p>';
 }
@@ -274,10 +291,10 @@ const profileForm = () => `<form class="prof">
 function renderPanel() {
   if (!me) return $('#panel').innerHTML = '';
   const saved = pool().filter(a => followed(a.id));
-  const mine = sorted(pool()).filter(a => uygun(a) && (!onlyActive || a.status === 'active'));
-  const other = pool().filter(genel);
+  const mine = sorted(pool()).filter(a => uygun(a) && kalan(a) !== 'Süre doldu' && (!onlyActive || a.status === 'active'));
+  const other = pool().filter(a => (belki(a) || genel(a)) && kalan(a) !== 'Süre doldu');
   const list = (l, empty, note) => `<div class="grid">${l.map(a => card(a, true, note)).join('') || `<p>${empty}</p>`}</div>`;
-  const body = tab === 'mine' ? `<h3>Sana uygun (${mine.length})</h3><small>${feed.filter(a => ic[a.link] || bilgi(a)).length}/${feed.length} ilanın kadroları okundu.</small>${list(mine, 'Taranan ilanlarda alanın geçmiyor. Aşağıdakilerin detayına bak.')}<h3>İçeriği henüz okunmayanlar (${other.length})</h3><small>İçlerinde sana uygun kadro olabilir, resmî ilanı kontrol et.</small>${list(other, 'İlan yok.')}`
+  const body = tab === 'mine' ? `<h3>Sana uygun (${mine.length})</h3><small>${feed.filter(a => ic[a.link] || bilgi(a)).length}/${feed.length} ilanın kadroları okundu.</small>${list(mine, 'Taranan ilanlarda alanın geçmiyor. Aşağıdakilerin detayına bak.')}<h3>Kadrosunu ya da düzeyini kontrol et (${other.length})</h3><small>Bunlarda düzeyine uygunluk kesinleşmedi, resmî ilana bak.</small>${list(other, 'İlan yok.')}`
     : tab === 'saved' ? list(saved, 'Listen boş. Keşfet’ten bir ilanı takibe al.', true)
     : `<div class="card">${profileForm()}</div>`;
   $('#panel').innerHTML = `<h1>Merhaba ${esc(me.displayName || me.email)}</h1>
@@ -323,31 +340,31 @@ const KADRO = `
 5136b022|27.12.2026|L|P3|Kıdemli DevOps Uzmanı ve Sistem Mimarı;Kalite Güvence ve Test Uzmanı;Yazılım Uzmanı;Yapay Zekâ Mühendisi
 94601122|27.12.2026 23.59|OÖL|yok|Gemi Adamı (Bursa):1;Gemi Adamı (Giresun):1
 324b137e|28.12.2026|O|P94, en az 70|Koruma ve Güvenlik Görevlisi (Silahlı):76
-6c29ceff|28.12.2026 13.00|OL|P3 / P94, en az 60|Psikolog:3;Destek Personeli:2
+6c29ceff|28.12.2026 13.00|OL|P3 / P94, en az 60|Psikolog:3@L;Destek Personeli:2@O
 821e19f7|28.12.2026|O|P94, en az 70|Destek Personeli:2
 362da3b6|29.12.2026|L|P3|DevOps Mühendisi;Java Yazılım Geliştirme Uzmanı;Oracle Veri Tabanı Uzmanı;PostgreSQL Veri Tabanı Uzmanı
-445bafe2|29.12.2026 13.00|OÖL|P3 / P93 / P94, en az 60|Destek Personeli (Temizlik):9;Koruma ve Güvenlik Görevlisi:4;Sağlık Teknikeri (İlk ve Acil Yardım):3;Perfüzyonist:2;Mühendis (Bilgisayar):1;Tekniker (İnşaat):1
+445bafe2|29.12.2026 13.00|OÖL|P3 / P93 / P94, en az 60|Destek Personeli (Temizlik):9@O;Koruma ve Güvenlik Görevlisi:4@Ö;Sağlık Teknikeri (İlk ve Acil Yardım):3@Ö;Perfüzyonist:2@L;Mühendis (Bilgisayar):1@L;Tekniker (İnşaat):1@Ö
 53df86f7|29.12.2026|L|P3, en az 60|Yazılım Test Uzmanı;Java Yazılım Geliştirme Uzmanı;Mobil Uygulama Geliştirme Uzmanı;Ağ ve Sistem Mühendisi;Bilgi Güvenliği Mühendisi
 80bfcf58|29.12.2026|O|P94, en az 60|Telkari Ustası;Destek Personeli (Tespihçi)
 45383e1b|30.12.2026|ÖL|yok|Restoratör:6
 55f1bfc2|30.12.2026|L|P3|Yazılım Geliştirme Uzmanı (Java);Frontend Yazılım Geliştirme Uzmanı;Sistem Uzmanı
-e9394a26|31.12.2026|OÖL|P3 / P93 / P94, en az 60|Arşiv Uzmanı;Büro Personeli;Koruma ve Güvenlik Görevlisi;Tekniker (İnşaat)
+e9394a26|31.12.2026|OÖL|P3 / P93 / P94, en az 60|Arşiv Uzmanı:2@L;Büro Personeli:2@L;Koruma ve Güvenlik Görevlisi:5@Ö;Tekniker (İnşaat):1@Ö;Teknisyen (Ahşap, Metal, Elektrik, İnşaat, Tesisat):12@O;Destek Personeli (Aşçı):3@Ö;Destek Personeli (Temizlik, Bahçıvan):5@O
 cf61ced7|04.01.2027|L|yok|Yazılım Uzmanı;Yapay Zekâ Uzmanı;Sızma Testi Uzmanı;Windows Sistem Uzmanı;Linux Sistem Uzmanı
 8b68c185|04.01.2027|Ö|P93, en az 70|Koruma ve Güvenlik Görevlisi (Erkek):4
 915adc42|04.01.2027|OÖ|P93 / P94, en az 60|Koruma ve Güvenlik Görevlisi;Destek Personeli (Temizlik);Destek Personeli (Şoför)
 77de54d9|06.01.2027|Ö|P93, en az 60|Koruma ve Güvenlik Görevlisi:2
 e158058d|06.01.2027|L|P3, en az 70|Asistan Hava Trafik Kontrolörü;Stajyer Hava Trafik Kontrolörü
 e2d24671|06.01.2027|Ö|P93, en az 70|ARFF Memuru:52
-2f71ddf4|07.01.2027|OÖL|en az 60|Büro Personeli;Destek Personeli
+2f71ddf4|07.01.2027|OÖL|en az 60|Büro Personeli:3@Ö;Büro Personeli:2@L;Destek Personeli:8@O
 00fb26ce|07.01.2027|Ö|P93, en az 60|Büro Personeli:1
-1606f1a2|08.01.2027|OL|P3 / P94, en az 60|Büro Personeli;Destek Personeli (Temizlik);Destek Personeli (Şoför);Mühendis
-2f53c74a|11.01.2027|OÖL|P3 / P93 / P94, en az 60|Mühendis;Koruma ve Güvenlik Görevlisi;Destek Personeli;Teknisyen
+1606f1a2|08.01.2027|OL|P3 / P94, en az 60|Büro Personeli:2@L;Destek Personeli (Temizlik):3@O;Destek Personeli (Şoför):1@O;Mühendis (Kimya):1@L
+2f53c74a|11.01.2027|OÖL|P3 / P93 / P94, en az 60|Mühendis (Makine, Elektrik):2@L;Koruma ve Güvenlik Görevlisi:3@Ö;Destek Personeli:10@O;Teknisyen:1@O
 4090b0da|14.01.2027|L|P1 / P2 / P3 / P12, en az 80|Uzman Personel:4
 6feffd44|20.01.2027|L|en az 70|Uzman Personel:1;Destek Personeli (Büro Görevlisi):1
 `;
-const BILGI = Object.fromEntries(KADRO.trim().split('\n').map(l => { const [g, son, ogr, kpss, k] = l.split('|'); return [g, {son, ogr, kpss, k:k.split(';').map(x => x.split(':'))}]; }));
+const BILGI = Object.fromEntries(KADRO.trim().split('\n').map(l => { const [g, son, ogr, kpss, k] = l.split('|'); return [g, {son, ogr, kpss, k:k.split(';').map(x => { const [y, d] = x.split('@'), [u, c] = y.split(':'); return [u, c, d || (ogr.length === 1 ? ogr : '')]; })}]; }));
 // ÖSYM KPSS-2026/1 yerleştirmesinde en düşük puanlar
-const TABAN = [['Destek Personeli','O','68,86'],['Destek Personeli','Ö','75,88'],['Mühendis','L','71,59'],['Tekniker','Ö','71,34']];
+const TABAN = [['Destek Personeli','O','68,86'],['Destek Personeli','Ö','75,88'],['Mühendis','L','71,59'],['Tekniker','Ö','71,34'],['Büro Personeli','L','69,23'],['Büro Personeli','Ö','72,61'],['Teknisyen','O','69,03']];
 const DUZEY = {O:'Lise', 'Ö':'Ön lisans', L:'Lisans'};
 const bilgi = a => BILGI[String(a.id).slice(0, 8)];
 
@@ -376,7 +393,7 @@ function puanim(b, rows) {
 }
 
 function ilanDetay(a) {
-  const b = bilgi(a), k = b ? {tablolar:[[['Unvan','Kişi'], ...b.k.map(([u,c]) => [u, c || '-'])]]} : kadro[a.link] || {}, taban = b ? TABAN.filter(([u,l]) => b.ogr.includes(l) && b.k.some(([x]) => x.startsWith(u))) : [], n = a.full.match(/\d[\d.]*(?= (ADET )?(SÖZLEŞMELİ|SÜREKLİ|UZMAN|KİŞİLİK))/i)?.[0];
+  const b = bilgi(a), k = b ? {tablolar:[[['Unvan','Kişi','Öğrenim'], ...b.k.map(([u,c,d]) => [u, c || '-', DUZEY[d] || 'İlandan bak'])]]} : kadro[a.link] || {}, taban = b ? TABAN.filter(([u,l]) => b.k.some(([x,,d]) => x.startsWith(u) && (d ? d === l : b.ogr.includes(l)))) : [], n = a.full.match(/\d[\d.]*(?= (ADET )?(SÖZLEŞMELİ|SÜREKLİ|UZMAN|KİŞİLİK))/i)?.[0];
   const tablolar = (k.tablolar || []).map(t => `<div class="tablo"><table>${t.map((r,i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`).join('');
   const alt = (k.alt || []).map(o => `<div class="card">${Object.entries(o).map(([x,y]) => `<div><small>${esc(x.replace(/([a-zçğıöşü])([A-ZÇĞİÖŞÜ])/g, '$1 $2'))}</small>${esc(y)}</div>`).join('')}</div>`).join('');
   const eski = data.filter(r => a.institution && r.institution && r.lastMinScore && (low(a.institution).includes(low(r.institution)) || low(r.institution).includes(low(a.institution))));
@@ -414,6 +431,7 @@ document.addEventListener('click', e => {
   else if (d.arch) run(api.saveAd(a.id, {status:a.status === 'active' ? 'archived' : 'active', updatedAt:new Date().toISOString()}));
   else if (d.del) { if (t.textContent === 'Sil') t.textContent = 'Silmeyi onayla'; else run(api.delAd(a.id)); }
   else if (d.act === 'auth') me ? (location.hash = 'home', run(api.logout())) : authModal();
+  else if (d.duz !== undefined) { duz = d.duz; renderList(); }
   else if (d.alan !== undefined) { alan = d.alan; renderList(); }
   else if (d.act === 'gateLogin') authModal();
   else if (d.act === 'gateGuest') { browsing = true; location.hash = 'home'; render(); }
