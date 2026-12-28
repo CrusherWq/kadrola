@@ -78,6 +78,7 @@ main{animation:rise .6s ease 1.7s both}
 @media(prefers-reduced-motion:reduce){.ayi,.ayi *,.balon{animation:none!important}}
 .sure{align-self:flex-start;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:#e8f0ff;color:#1f56d8}.sure.acil{background:#ffe9e1;color:#b33d22}
 .row a{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:#fff}.isaret{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}.isaret input{min-height:0}
+.yasal{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.yasal button{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:13px;min-height:34px;padding:4px 8px}#dlgBody h3{margin-top:14px}
 </style>
 </head>
 <body>
@@ -100,7 +101,7 @@ main{animation:rise .6s ease 1.7s both}
 <button class="kutu main" data-act="gateLogin"><b>Giriş yap ve keşfet</b><span>Sana uygun kadrolar, kişi sayıları, PDF’ler ve takip listesi</span></button>
 <button class="kutu" data-act="gateGuest"><b>İlanlara göz at</b><span>Üye olmadan tüm ilanları incele</span></button>
 </div>
-<small id="soz"></small><small>Uygulama gibi kullanmak için tarayıcı menüsünden “Ana ekrana ekle”yi seç.</small></div>
+<small id="soz"></small><small>Uygulama gibi kullanmak için tarayıcı menüsünden “Ana ekrana ekle”yi seç.</small><div class="yasal"><button type="button" data-sayfa="hakkinda">Hakkında ve iletişim</button><button type="button" data-sayfa="gizlilik">Gizlilik ve KVKK</button><button type="button" data-sayfa="kosullar">Kullanım koşulları</button></div></div>
 <header><div class="logo">Kadro<span>la</span></div>
 <nav><a href="#home">Keşfet</a><a href="#panel">Sana Özel</a><a href="#admin" id="adminLink" hidden>Yönetim</a></nav>
 <button id="authBtn" data-act="auth">Giriş yap</button></header>
@@ -137,7 +138,7 @@ main{animation:rise .6s ease 1.7s both}
 <div class="grid" id="adminList"></div>
 </section>
 </main>
-<footer><small>Bu site ÖSYM veya herhangi bir kamu kurumuna bağlı değildir. Bant göstergeleri bilgilendirme amaçlıdır, atama garantisi vermez. Resmî kılavuzları esas alın.</small></footer>
+<footer><small>Bu site ÖSYM veya herhangi bir kamu kurumuna bağlı değildir. Bant göstergeleri bilgilendirme amaçlıdır, atama garantisi vermez. Resmî kılavuzları esas alın.</small><div class="yasal"><button type="button" data-sayfa="hakkinda">Hakkında ve iletişim</button><button type="button" data-sayfa="gizlilik">Gizlilik ve KVKK</button><button type="button" data-sayfa="kosullar">Kullanım koşulları</button></div></footer>
 <dialog id="dlg"><div id="dlgBody"></div><button data-act="close">Kapat</button></dialog>
 <div id="toast" role="status"></div>
 
@@ -168,6 +169,7 @@ function demoApi(onUser, onData) {
     async register(e, p, n) { if (find(e)) throw Error('Bu e-posta zaten kayıtlı.'); db.session = create(e, n); emit(); },
     async google() { throw Error('Gerçek Google girişi için Firebase ayarlarının girilmesi ve sitenin yayınlanması gerekiyor. Şimdilik e-postayla kayıt olabilirsin.'); },
     async logout() { db.session = null; emit(); },
+    async removeMe() { delete db.users[db.session]; db.session = null; emit(); },
     async saveUser(p) { Object.assign(db.users[db.session], p); emit(); },
     async saveAd(id, d) { if (id) Object.assign(db.assignments.find(a => a.id === id), d); else db.assignments.push({id:'a'+Date.now(), ...d}); emit(); },
     async delAd(id) { db.assignments = db.assignments.filter(a => a.id !== id); emit(); }
@@ -195,6 +197,11 @@ async function fbApi(onUser, onData) {
     register: (e,p,n) => { newName = n; return U.createUserWithEmailAndPassword(auth,e,p); },
     google: () => { const g = new U.GoogleAuthProvider(); g.setCustomParameters({prompt:'select_account'}); return U.signInWithPopup(auth, g); },
     logout: () => U.signOut(auth),
+    removeMe: async () => {
+      const u = auth.currentUser;
+      if (Date.now() - new Date(u.metadata.lastSignInTime) > 3e5) throw Error('Güvenlik için çıkış yapıp tekrar giriş yap, sonra hesabını sil.');
+      off?.(); await F.deleteDoc(F.doc(fs, 'users', u.uid)); await U.deleteUser(u);
+    },
     saveUser: p => F.updateDoc(me(), p),
     saveAd: (id,d) => id ? F.updateDoc(ref(id), d) : F.addDoc(col, d),
     delAd: id => F.deleteDoc(ref(id))
@@ -296,7 +303,7 @@ function renderPanel() {
   const list = (l, empty, note) => `<div class="grid">${l.map(a => card(a, true, note)).join('') || `<p>${empty}</p>`}</div>`;
   const body = tab === 'mine' ? `<h3>Sana uygun (${mine.length})</h3><small>${feed.filter(a => ic[a.link] || bilgi(a)).length}/${feed.length} ilanın kadroları okundu.</small>${list(mine, 'Taranan ilanlarda alanın geçmiyor. Aşağıdakilerin detayına bak.')}<h3>Kadrosunu ya da düzeyini kontrol et (${other.length})</h3><small>Bunlarda düzeyine uygunluk kesinleşmedi, resmî ilana bak.</small>${list(other, 'İlan yok.')}`
     : tab === 'saved' ? list(saved, 'Listen boş. Keşfet’ten bir ilanı takibe al.', true)
-    : `<div class="card">${profileForm()}</div>`;
+    : `<div class="card">${profileForm()}<button data-act="sil">Hesabımı sil</button></div>`;
   $('#panel').innerHTML = `<h1>Merhaba ${esc(me.displayName || me.email)}</h1>
   <div class="ozet"><div class="card"><b>${mine.length}</b><small>sana uygun</small></div><div class="card"><b>${saved.length}</b><small>takipte</small></div><div class="card"><b>${esc(me.branch || 'Alan seç')}</b><small>${esc(me.educationLevel)}</small></div></div>
   <div class="row">${[['mine','Sana Özel'],['saved','Takip Listem'],['profile','Profil Ayarları']].map(([k,t]) => `<button class="${tab===k?'main':''}" data-tab="${k}">${t}</button>`).join('')}</div>
@@ -326,7 +333,7 @@ const authModal = () => open(`<h2>Giriş yap veya kayıt ol</h2><form id="authF"
 <input name="email" type="email" placeholder="E-posta" autocomplete="email" required>
 <input name="pass" type="password" placeholder="Şifre (en az 6 karakter)" minlength="6" required>
 <small class="err down"></small><button class="main" value="in">Giriş yap</button><button value="up">Kayıt ol</button></form>
-<button data-act="google">Google ile devam et</button>`, 'auth');
+<button data-act="google">Google ile devam et</button><small>Üye olmadan önce aşağıdaki metinleri oku.</small><div class="yasal"><button type="button" data-sayfa="hakkinda">Hakkında ve iletişim</button><button type="button" data-sayfa="gizlilik">Gizlilik ve KVKK</button><button type="button" data-sayfa="kosullar">Kullanım koşulları</button></div>`, 'auth');
 
 function toggle(id) {
   if (!me) { pending = id; return authModal(); }
@@ -392,6 +399,22 @@ function puanim(b, rows) {
   return `<p><b>Puanım yeter mi?</b> ${min && me.score < min ? `Puanın ${num(me.score)}, bu ilanın en az ${min} şartının altında.` : fark === null ? `Puanın ${num(me.score)}. Düzeyin için karşılaştırma verisi yok.` : `${esc(benim[0])} için son yerleşenden ${num(Math.abs(fark))} puan ${fark >= 0 ? 'yukarıdasın' : 'aşağıdasın'}. Garanti değildir.`}</p>`;
 }
 
+const EPOSTA = 'karahayasin@gmail.com';
+const ILET = `<a class="chip" href="mailto:${EPOSTA}">${EPOSTA}</a>`;
+const SAYFA = {
+hakkinda: ['Hakkında ve iletişim', `<p>Kadrola, kamu personel alımı ilanlarını tek yerde göstermek için hazırlanmış bağımsız bir sitedir. Hiçbir kamu kurumuna bağlı değildir.</p><p>İlan listesi Kariyer Kapısı RSS yayınından, kadro bilgileri resmî ilanların özetlerinden, geçmiş puanlar ÖSYM verilerinden derlenir.</p><h3>İletişim</h3><p>Yasin Karahan<br>${ILET}</p>`],
+gizlilik: ['Gizlilik ve KVKK aydınlatma metni', `<p>Son güncelleme: 28 Aralık 2026</p><h3>Veri sorumlusu</h3><p>Yasin Karahan, ${ILET}</p>
+<h3>İşlenen veriler</h3><p>Ad, e-posta, mezuniyet düzeyi, alan ve bölüm, KPSS puanı ve sıralaması, takip listen ve notların. Şifreler Google Firebase tarafından yönetilir, biz göremeyiz. Başvuru çantası işaretlerin yalnızca cihazında saklanır.</p>
+<h3>Amaç ve hukuki sebep</h3><p>Üyelik açmak, sana uygun ilanları göstermek ve takip listeni saklamak. Üyelik ilişkisinin kurulması ve yürütülmesi için gereklidir (KVKK m.5/2-c).</p>
+<h3>Toplama yöntemi ve aktarım</h3><p>Veriler sitedeki formlardan ve Google ile girişten elektronik olarak alınır. Google Firebase altyapısında, yurt dışındaki (ABD) sunucularda saklanır. Site GitHub Pages üzerinde barınır ve Google yazı tiplerini kullanır; bu hizmetler IP adresi gibi teknik verileri alabilir.</p>
+<h3>Saklama ve silme</h3><p>Veriler hesabın açık olduğu sürece saklanır. Profil Ayarları’ndaki “Hesabımı sil” ile hesabını ve verilerini silebilirsin.</p>
+<h3>Haklarını kullanma (KVKK m.11)</h3><p>Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan tarafları öğrenme, itiraz ve zarar giderimi talep edebilirsin. Başvurunu ${ILET} adresine gönder; en geç 30 gün içinde yanıtlanır.</p>
+<h3>Çerez ve yerel depolama</h3><p>Oturum ve tercihler için tarayıcı depolaması kullanılır. Reklam eklenirse bu metin güncellenir.</p>`],
+kosullar: ['Kullanım koşulları', `<p>Kadrola resmî bir kurum ya da başvuru sitesi değildir. Başvurular yalnızca ilgili kurumun belirttiği resmî kanaldan yapılır.</p><p>İlan, kadro, tarih ve puan bilgileri hata içerebilir veya güncel olmayabilir. Esas olan resmî ilan metnidir; başvurmadan önce onu oku.</p><p>“Sana uygun” işareti ve puan karşılaştırması yalnızca fikir verir; uygunluk ya da atanma garantisi değildir.</p><p>Hesabının güvenliğinden sen sorumlusun. Siteyi kötüye kullanan hesaplar kapatılabilir.</p><p>Sorular için: ${ILET}</p>`]};
+const sayfa = k => { const [t, h] = SAYFA[k]; open(`<h2>${t}</h2>${h}`, 'detail'); dlg.scrollTop = 0; };
+const sayfaHash = () => { const k = location.hash.slice(1); if (Object.hasOwn(SAYFA, k)) sayfa(k); };
+addEventListener('hashchange', sayfaHash);
+
 function ilanDetay(a) {
   const b = bilgi(a), k = b ? {tablolar:[[['Unvan','Kişi','Öğrenim'], ...b.k.map(([u,c,d]) => [u, c || '-', DUZEY[d] || 'İlandan bak'])]]} : kadro[a.link] || {}, taban = b ? TABAN.filter(([u,l]) => b.k.some(([x,,d]) => x.startsWith(u) && (d ? d === l : b.ogr.includes(l)))) : [], n = a.full.match(/\d[\d.]*(?= (ADET )?(SÖZLEŞMELİ|SÜREKLİ|UZMAN|KİŞİLİK))/i)?.[0];
   const tablolar = (k.tablolar || []).map(t => `<div class="tablo"><table>${t.map((r,i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`).join('');
@@ -433,6 +456,8 @@ document.addEventListener('click', e => {
   else if (d.act === 'auth') me ? (location.hash = 'home', run(api.logout())) : authModal();
   else if (d.duz !== undefined) { duz = d.duz; renderList(); }
   else if (d.alan !== undefined) { alan = d.alan; renderList(); }
+  else if (d.sayfa) sayfa(d.sayfa);
+  else if (d.act === 'sil') { if (t.textContent === 'Hesabımı sil') t.textContent = 'Kalıcı silmeyi onayla'; else { location.hash = 'home'; run(api.removeMe().then(() => toast('Hesabın silindi'))); } }
   else if (d.act === 'gateLogin') authModal();
   else if (d.act === 'gateGuest') { browsing = true; location.hash = 'home'; render(); }
   else if (d.act === 'google') run(api.google());
@@ -526,9 +551,10 @@ function onUser(u) {
 }
 const onData = d => { data = d.filter(a => !String(a.period).includes('örnek')); render(); };
 
+sayfaHash();
 $('#demo').hidden = !DEMO;
 const yok = async () => { throw Error('Giriş servisi yüklenemedi ya da hâlâ yükleniyor. Sohbet önizlemesinde çalışmaz, yayındaki sitede deneyin.'); };
-api = {login:yok, register:yok, google:yok, logout:yok, saveUser:yok};
+api = {login:yok, register:yok, google:yok, logout:yok, saveUser:yok, removeMe:yok};
 try { api = DEMO ? demoApi(onUser, onData) : await fbApi(onUser, onData); api.start(); }
 catch (e) { onUser(null); toast('Giriş servisi yüklenemedi. İlanlara yine de göz atabilirsiniz.'); }
 </script>
