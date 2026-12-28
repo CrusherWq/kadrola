@@ -79,6 +79,7 @@ main{animation:rise .6s ease 1.7s both}
 .sure{align-self:flex-start;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:#e8f0ff;color:#1f56d8}.sure.acil{background:#ffe9e1;color:#b33d22}
 .row a{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:#fff}.isaret{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}.isaret input{min-height:0}
 .yasal{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.yasal button{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:13px;min-height:34px;padding:4px 8px}#dlgBody h3{margin-top:14px}
+.sure.yeni{background:#1f56d8;color:#fff}
 </style>
 </head>
 <body>
@@ -301,7 +302,7 @@ function renderPanel() {
   const mine = sorted(pool()).filter(a => uygun(a) && kalan(a) !== 'Süre doldu' && (!onlyActive || a.status === 'active'));
   const other = pool().filter(a => (belki(a) || genel(a)) && kalan(a) !== 'Süre doldu');
   const list = (l, empty, note) => `<div class="grid">${l.map(a => card(a, true, note)).join('') || `<p>${empty}</p>`}</div>`;
-  const body = tab === 'mine' ? `<h3>Sana uygun (${mine.length})</h3><small>${feed.filter(a => ic[a.link] || bilgi(a)).length}/${feed.length} ilanın kadroları okundu.</small>${list(mine, 'Taranan ilanlarda alanın geçmiyor. Aşağıdakilerin detayına bak.')}<h3>Kadrosunu ya da düzeyini kontrol et (${other.length})</h3><small>Bunlarda düzeyine uygunluk kesinleşmedi, resmî ilana bak.</small>${list(other, 'İlan yok.')}`
+  const body = tab === 'mine' ? `<h3>Sana uygun (${mine.length})</h3>${mine.some(a => yeni.has(a.id)) ? `<p class="chip">Son ziyaretinden beri ${mine.filter(a => yeni.has(a.id)).length} yeni uygun ilan var.</p>` : ''}<small>${feed.filter(a => ic[a.link] || bilgi(a)).length}/${feed.length} ilanın kadroları okundu.</small>${list(mine, 'Taranan ilanlarda alanın geçmiyor. Aşağıdakilerin detayına bak.')}<h3>Kadrosunu ya da düzeyini kontrol et (${other.length})</h3><small>Bunlarda düzeyine uygunluk kesinleşmedi, resmî ilana bak.</small>${list(other, 'İlan yok.')}`
     : tab === 'saved' ? list(saved, 'Listen boş. Keşfet’ten bir ilanı takibe al.', true)
     : `<div class="card">${profileForm()}<button data-act="sil">Hesabımı sil</button></div>`;
   $('#panel').innerHTML = `<h1>Merhaba ${esc(me.displayName || me.email)}</h1>
@@ -381,7 +382,11 @@ function kalan(a) {
   const ms = zaman(b.son) - Date.now();
   return ms < 0 ? 'Süre doldu' : ms < 864e5 ? 'Son 24 saat' : `${Math.floor(ms / 864e5)} gün kaldı`;
 }
-const rozet = a => { const k = kalan(a); return k ? `<span class="sure ${k === 'Son 24 saat' ? 'acil' : ''}">${k}</span>` : ''; };
+let yeni = new Set();
+function yeniBul() {
+  try { const eski = JSON.parse(localStorage.getItem('gorulen')); if (eski) yeni = new Set(feed.map(a => a.id).filter(id => !eski.includes(id))); localStorage.setItem('gorulen', JSON.stringify(feed.map(a => a.id))); } catch {}
+}
+const rozet = a => { const k = kalan(a); return (yeni.has(a.id) ? '<span class="sure yeni">Yeni</span>' : '') + (k ? `<span class="sure ${k === 'Son 24 saat' ? 'acil' : ''}">${k}</span>` : ''); };
 const takvim = (a, t) => { const f = d => d.toISOString().replace(/[-:]|\.\d{3}/g, ''); return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Son başvuru: ' + a.full)}&dates=${f(new Date(t - 36e5))}/${f(t)}&details=${encodeURIComponent(a.link)}`; };
 const BELGE = ['Mezuniyet belgesi', 'KPSS sonuç belgesi', 'Adli sicil kaydı', 'Askerlik durum belgesi (erkekler)', 'Fotoğraf', 'İlana özel sertifika ya da belge'];
 const canta = () => { try { return JSON.parse(localStorage.getItem('canta')) || {}; } catch { return {}; } };
@@ -422,7 +427,7 @@ function ilanDetay(a) {
   const eski = data.filter(r => a.institution && r.institution && r.lastMinScore && (low(a.institution).includes(low(r.institution)) || low(r.institution).includes(low(a.institution))));
   const link = (u, t) => safe(u) ? `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
   open(`<small>${esc(baslik(a.institution))}</small><h2>${esc(baslik(a.title))}</h2><p><span class="tur">${esc(a.type)}</span> Tarih: ${esc(a.date.split('-').reverse().join('.'))}${n ? `, başlığa göre ${esc(n)} kişi` : ''}</p>${b ? `<p><b>Son başvuru: ${b.son}</b><br>KPSS şartı: ${b.kpss}</p>` : ''}
-  <div class="row">${link(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => link(u, 'PDF '+(i+1))).join('') : ''}<button data-bm="${esc(a.id)}">${followed(a.id) ? 'Takipte ✓' : 'Takibe Al'}</button>${link('https://wa.me/?text=' + encodeURIComponent(baslik(a.full) + ' ' + a.link), 'WhatsApp’ta paylaş')}${b && zaman(b.son) > Date.now() ? link(takvim(a, zaman(b.son)), 'Takvime ekle') : ''}</div>${rozet(a)}
+  <div class="row">${link(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => link(u, 'PDF '+(i+1))).join('') : ''}<button data-bm="${esc(a.id)}">${followed(a.id) ? 'Takipte ✓' : 'Takibe Al'}</button>${link('https://wa.me/?text=' + encodeURIComponent(baslik(a.full) + ' ' + a.link), 'WhatsApp’ta paylaş')}${b && zaman(b.son) > Date.now() ? link(takvim(a, zaman(b.son)), 'Takvime ekle') : ''}<a href="mailto:${EPOSTA}?subject=${encodeURIComponent('Kadrola hata bildirimi')}&body=${encodeURIComponent(a.full + '\n' + a.link + '\n\nYanlış olan bilgi: ')}">Hata bildir</a></div>${rozet(a)}
   ${!me ? '<p>Kadro tablolarını ve atama puanlarını görmek için üye olun.</p><button class="main" data-act="gateLogin">Giriş yap veya kayıt ol</button>' : `<h3>Kadrolar</h3>${tablolar + alt || '<p>Bu ilanın kadro tablosu henüz okunmadı. Resmî ilandan bakın.</p>'}${b ? `<small>Kaynak: resmî ilanların KPSS Digital özeti, 27.12.2026 (${link('https://kpss.digital/kadro-bulucu/sozlesmeli-personel-alimi/', 'özet')}, ${link('https://kamuilan.sbb.gov.tr/', 'resmî portal')}). Başvurmadan önce resmî ilandan doğrulayın.</small>` : ''}
   <h3>Geçmiş atama puanı</h3>${b?.kpss === 'yok' ? '<p>Bu alımda KPSS puanı kullanılmıyor.</p>' : taban.length ? `<div class="tablo"><table><tr><th>Unvan</th><th>Düzey</th><th>Son yerleşenin puanı</th></tr>${taban.map(([u,l,p]) => `<tr><td>${u}</td><td>${DUZEY[l]}</td><td><b>${p}</b></td></tr>`).join('')}</table></div><small>ÖSYM KPSS-2026/1 merkezi yerleştirmesinde aynı unvan. Bu ilanın taban puanı değildir, fikir verir.</small>` : eski.length ? `<div class="tablo"><table><tr><th>Unvan</th><th>Dönem</th><th>En düşük puan</th><th>Kontenjan</th></tr>${eski.map(r => `<tr><td>${esc(r.title)}</td><td>${esc(r.period)}</td><td><b>${num(r.lastMinScore)}</b> ${band(r.lastMinScore)}</td><td>${num(r.quota)}</td></tr>`).join('')}</table></div>` : '<p>Bu bilgi ilanda yer almıyor ve elimizde bu kurum için kayıtlı bir puan yok. <a class="chip" href="https://www.osym.gov.tr" target="_blank" rel="noopener">ÖSYM sonuçlarına bak</a></p>'}
   ${b && taban.length ? puanim(b, taban) : ''}<details><summary>Başvuru çantam</summary>${BELGE.map((t,i) => `<label class="isaret"><input type="checkbox" data-belge="${esc(a.id)}:${i}" ${canta()[a.id+':'+i] ? 'checked' : ''}> ${t}</label>`).join('')}<small>Genel listedir, istenen belgeleri resmî ilandan kontrol et.</small></details>
@@ -530,7 +535,7 @@ let feed = [], pdfs = {};
 const setFeed = (list, info) => {
   feed = list.map(x => { const [first, ...rest] = x.title.split(' - ');
     return {feed:true, full:x.title, id:x.link.split('=').pop(), institution:rest.length ? first : '', title:rest.join(' - ') || first, type:x.type, date:x.date, link:x.link, status:'active'}; });
-  $('#iInfo').textContent = info; render();
+  $('#iInfo').textContent = info; yeniBul(); render();
 };
 fetch('kadro.json', {cache:'no-store'}).then(r => r.json()).then(j => { kadro = j; }).catch(() => {});
 fetch('icerik.json', {cache:'no-store'}).then(r => r.json()).then(j => { metinler = j; ic = Object.fromEntries(Object.entries(j).map(([k, v]) => [k, v.toLocaleUpperCase('tr')])); render(); }).catch(() => {});
