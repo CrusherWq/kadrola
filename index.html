@@ -224,11 +224,11 @@ let browsing = false;
 const ALAN = {'Mühendislik':['MÜHENDİS'], 'Bilişim':['BİLİŞİM PERSONEL','PROGRAMCI','YAZILIM','BİLGİSAYAR MÜHENDİS','MÜHENDİS (BİLGİSAYAR','SİSTEM UZMAN','DEVOPS','VERİ TABANI'], 'Tekniker ve teknisyen':['TEKNİKER','TEKNİSYEN'], 'Sağlık':['HEMŞİRE','ECZACI','SAĞLIK TEKNİKERİ','TIBBİ SEKRETER','FİZYOTERAPİST','PSİKOLOG','PERFÜZYONİST'], 'Büro ve destek':['BÜRO PERSONELİ','DESTEK PERSONELİ','BÜRO YÖNETİMİ','SEKRETERLİK','MEMUR ALIM'], 'Güvenlik':['GÜVENLİK GÖREVLİSİ'], 'İşçi':['SÜREKLİ İŞÇİ','İŞÇİ ALIM'], 'İktisat, maliye, hukuk':['İKTİSAT','MÜFETTİŞ YARDIMCI','UZMAN YARDIMCI','KONTROLÖR','AVUKAT','UZMAN PERSONEL'], 'Askerî':['SUBAY ADAY','UZMAN ERBAŞ','SÖZLEŞMELİ ER'], 'Havacılık':['HAVA TRAFİK','ARFF','PİLOT SINIFI'], 'Denizcilik':['GEMİ ADAMI'], 'Mimarlık ve restorasyon':['RESTORATÖR','MİMARLIK','PEYZAJ MİMAR']};
 let ic = {}, alan = '';
 const up = a => (a.full || a.title).toLocaleUpperCase('tr');
-const bul = (a, words) => words.find(w => up(a).includes(w) || (ic[a.link] || '').includes(w) || (bilgi(a)?.k.join(' ') || '').toLocaleUpperCase('tr').includes(w));
+const bul = (a, words) => words.find(w => up(a).includes(w) || (ic[a.link] || '').includes(w) || (bilgi(a)?.k.map(x => x[0] + ' ' + x[3]).join(' ') || '').toLocaleUpperCase('tr').includes(w));
 const BUYUK = t => t.toLocaleUpperCase('tr');
 const lisansIster = a => /MÜHENDİS|MÜFETTİŞ|UZMAN YARDIMCI|KONTROLÖR/.test(up(a));
 const kelimeler = () => { const k = BUYUK((me.keyword || '').trim()); return [...(ALAN[me.branch] || []), ...(k.length > 2 ? [k] : [])]; };
-const uyanKadro = (b, lv, ws) => b.k.find(([u,,d]) => (d ? d === lv : b.kpss === 'yok' && b.ogr.includes(lv)) && ws.some(w => BUYUK(u).includes(w)))?.[0] || '';
+const uyanKadro = (b, lv, ws) => { const kw = BUYUK((me.keyword || '').trim()); return b.k.find(([u,,d,uv,m]) => d.includes(lv) && (ws.some(w => BUYUK(u + ' ' + uv).includes(w)) || (kw.length > 2 && BUYUK(m).includes(kw))))?.[0] || ''; };
 function uygun(a) {
   if (!me?.branch) return '';
   if (!a.feed) return a.educationLevel === me.educationLevel && low(a.branch) === low(me.branch) ? a.branch : '';
@@ -239,13 +239,13 @@ function uygun(a) {
 function belki(a) {
   if (!me?.branch || !a.feed || uygun(a)) return false;
   const lv = me.educationLevel?.[0], b = bilgi(a), ws = kelimeler();
-  if (b) return b.k.some(([u,,d]) => !d && b.ogr.includes(lv) && ws.some(w => BUYUK(u).includes(w)));
+  if (b) return b.k.some(([u,,d,uv]) => !d && ws.some(w => BUYUK(u + ' ' + uv).includes(w)));
   return !(lisansIster(a) && lv !== 'L') && !!bul(a, ws);
 }
 let duz = '';
 function uyar(a) {
   const b = bilgi(a);
-  if (b) return b.k.some(([u,,d]) => (!duz || d === duz || (!d && b.ogr.includes(duz))) && (!alan || ALAN[alan].some(w => BUYUK(u).includes(w))));
+  if (b) return b.k.some(([u,,d,uv]) => (!duz || d.includes(duz)) && (!alan || ALAN[alan].some(w => BUYUK(u + ' ' + uv).includes(w))));
   const dz = a.feed ? (lisansIster(a) ? 'L' : '') : a.educationLevel?.[0];
   return (!duz || dz === duz) && (!alan || !!bul(a, ALAN[alan]));
 }
@@ -267,10 +267,10 @@ function card(a, own, note) {
   const out = (u, t) => safe(u) ? `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
   const foot = `${note ? `<textarea id="n-${esc(a.id)}" maxlength="300" placeholder="Kişisel notunuz" aria-label="Kişisel not">${esc(me.bookmarks[a.id])}</textarea><button data-note="${esc(a.id)}">Notu kaydet</button>` : ''}
   <div class="row">${a.feed ? '' : `<button data-open="${esc(a.id)}">Detay</button>`}<button class="${followed(a.id)?'':'main'}" data-bm="${esc(a.id)}">${followed(a.id)?(note?'Listeden çıkar':'Takipte ✓'):'Takibe Al'}</button></div></article>`;
-  const n = a.feed && a.full.toLocaleUpperCase('tr').match(/(?<![\d./-])(\d{1,3}(?:\.\d{3})+|\d{1,3})\s+(?:ADET\s+|KİŞİLİK\s+)?(?:SÖZLEŞMELİ|SÜREKLİ|UZMAN|MÜFETTİŞ)/)?.[1];
+  const n = a.feed && (bilgi(a)?.toplam || a.full.toLocaleUpperCase('tr').match(/(?<![\d./-])(\d{1,3}(?:\.\d{3})+|\d{1,3})\s+(?:ADET\s+|KİŞİLİK\s+)?(?:SÖZLEŞMELİ|SÜREKLİ|UZMAN|MÜFETTİŞ)/)?.[1]);
   if (a.feed) {
     const [, m, d] = a.date.split('-'), w = uygun(a);
-    return `<article class="bilet ${kalan(a) === 'Süre doldu' ? 'old' : ''}" data-id="${esc(a.id)}"><div class="kocan"><b>${esc(d)}</b><small>${AY[m - 1] || ''}</small>${me && n ? `<em>${n} kişi</em>` : ''}</div><div class="body"><small>${esc(baslik(a.institution))}</small><h3>${esc(baslik(a.title))}</h3><span class="tur">${esc(a.type)}</span>${rozet(a)}${bilgi(a) ? `<small><b>Kadrolar:</b> ${esc(bilgi(a).k.map(x => x[0]).join(', '))}<br>Son başvuru: ${bilgi(a).son}</small>` : ''}${w ? `<span class="chip">✓ Sana uygun: ${esc(bilgi(a) ? w : baslik(w))}</span>` : ''}<button class="main" data-open="${esc(a.id)}">Ayrıntılar ve kadrolar</button>${out(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => out(u, 'PDF '+(i+1))).join('') : ''}${foot.replace('</article>', '</div></article>')}`;
+    return `<article class="bilet ${kalan(a) === 'Süre doldu' ? 'old' : ''}" data-id="${esc(a.id)}"><div class="kocan"><b>${esc(d)}</b><small>${AY[m - 1] || ''}</small>${me && n ? `<em>${n} kişi</em>` : ''}</div><div class="body"><small>${esc(baslik(a.institution))}</small><h3>${esc(baslik(a.title))}</h3><span class="tur">${esc(a.type)}</span>${rozet(a)}${bilgi(a) ? `<small><b>Kadrolar:</b> ${esc(bilgi(a).k.slice(0, 3).map(x => x[0]).join(', '))}${bilgi(a).k.length > 3 ? ` ve ${bilgi(a).k.length - 3} grup daha` : ''}</small>` : ''}${w ? `<span class="chip">✓ Sana uygun: ${esc(bilgi(a) ? w : baslik(w))}</span>` : ''}<button class="main" data-open="${esc(a.id)}">Ayrıntılar ve kadrolar</button>${out(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => out(u, 'PDF '+(i+1))).join('') : ''}${foot.replace('</article>', '</div></article>')}`;
   }
   return `<article class="card ${a.status==='archived'?'old':''}">
   <small>${esc(a.institution)}, ${esc(a.city)}${a.status==='archived'?' (arşiv)':''}</small>
@@ -352,43 +352,33 @@ function toggle(id) {
   run(api.saveUser({bookmarks:b}));
 }
 
-// kimlik|son başvuru|öğrenim (O lise, Ö ön lisans, L lisans)|KPSS|kadro:kişi
-const KADRO = `
-5136b022|27.12.2026|L|P3|Kıdemli DevOps Uzmanı ve Sistem Mimarı;Kalite Güvence ve Test Uzmanı;Yazılım Uzmanı;Yapay Zekâ Mühendisi
-94601122|27.12.2026 23.59|OÖL|yok|Gemi Adamı (Bursa):1;Gemi Adamı (Giresun):1
-324b137e|28.12.2026|O|P94, en az 70|Koruma ve Güvenlik Görevlisi (Silahlı):76
-6c29ceff|28.12.2026 13.00|OL|P3 / P94, en az 60|Psikolog:3@L;Destek Personeli:2@O
-821e19f7|28.12.2026|O|P94, en az 70|Destek Personeli:2
-362da3b6|29.12.2026|L|P3|DevOps Mühendisi;Java Yazılım Geliştirme Uzmanı;Oracle Veri Tabanı Uzmanı;PostgreSQL Veri Tabanı Uzmanı
-445bafe2|29.12.2026 13.00|OÖL|P3 / P93 / P94, en az 60|Destek Personeli (Temizlik):9@O;Koruma ve Güvenlik Görevlisi:4@Ö;Sağlık Teknikeri (İlk ve Acil Yardım):3@Ö;Perfüzyonist:2@L;Mühendis (Bilgisayar):1@L;Tekniker (İnşaat):1@Ö
-53df86f7|29.12.2026|L|P3, en az 60|Yazılım Test Uzmanı;Java Yazılım Geliştirme Uzmanı;Mobil Uygulama Geliştirme Uzmanı;Ağ ve Sistem Mühendisi;Bilgi Güvenliği Mühendisi
-80bfcf58|29.12.2026|O|P94, en az 60|Telkari Ustası;Destek Personeli (Tespihçi)
-45383e1b|30.12.2026|ÖL|yok|Restoratör:6
-55f1bfc2|30.12.2026|L|P3|Yazılım Geliştirme Uzmanı (Java);Frontend Yazılım Geliştirme Uzmanı;Sistem Uzmanı
-e9394a26|31.12.2026|OÖL|P3 / P93 / P94, en az 60|Arşiv Uzmanı:2@L;Büro Personeli:2@L;Koruma ve Güvenlik Görevlisi:5@Ö;Tekniker (İnşaat):1@Ö;Teknisyen (Ahşap, Metal, Elektrik, İnşaat, Tesisat):12@O;Destek Personeli (Aşçı):3@Ö;Destek Personeli (Temizlik, Bahçıvan):5@O
-cf61ced7|04.01.2027|L|yok|Yazılım Uzmanı;Yapay Zekâ Uzmanı;Sızma Testi Uzmanı;Windows Sistem Uzmanı;Linux Sistem Uzmanı
-8b68c185|04.01.2027|Ö|P93, en az 70|Koruma ve Güvenlik Görevlisi (Erkek):4
-915adc42|04.01.2027|OÖ|P93 / P94, en az 60|Koruma ve Güvenlik Görevlisi;Destek Personeli (Temizlik);Destek Personeli (Şoför)
-77de54d9|06.01.2027|Ö|P93, en az 60|Koruma ve Güvenlik Görevlisi:2
-e158058d|06.01.2027|L|P3, en az 70|Asistan Hava Trafik Kontrolörü;Stajyer Hava Trafik Kontrolörü
-e2d24671|06.01.2027|Ö|P93, en az 70|ARFF Memuru:52
-2f71ddf4|07.01.2027|OÖL|en az 60|Büro Personeli:3@Ö;Büro Personeli:2@L;Destek Personeli:8@O
-00fb26ce|07.01.2027|Ö|P93, en az 60|Büro Personeli:1
-1606f1a2|08.01.2027|OL|P3 / P94, en az 60|Büro Personeli:2@L;Destek Personeli (Temizlik):3@O;Destek Personeli (Şoför):1@O;Mühendis (Kimya):1@L
-2f53c74a|11.01.2027|OÖL|P3 / P93 / P94, en az 60|Mühendis (Makine, Elektrik):2@L;Koruma ve Güvenlik Görevlisi:3@Ö;Destek Personeli:10@O;Teknisyen:1@O
-4090b0da|14.01.2027|L|P1 / P2 / P3 / P12, en az 80|Uzman Personel:4
-6feffd44|20.01.2027|L|en az 70|Uzman Personel:1;Destek Personeli (Büro Görevlisi):1
-`;
-const BILGI = Object.fromEntries(KADRO.trim().split('\n').map(l => { const [g, son, ogr, kpss, k] = l.split('|'); return [g, {son, ogr, kpss, k:k.split(';').map(x => { const [y, d] = x.split('@'), [u, c] = y.split(':'); return [u, c, d || (ogr.length === 1 ? ogr : '')]; })}]; }));
+// Kadrolar resmî ilan verisinden (kadro.json) okunur. Aşağıdaki tarihler yalnızca yedektir.
+const SON_YEDEK = {"5136b022": "27.12.2026", "94601122": "27.12.2026 23.59", "324b137e": "28.12.2026", "6c29ceff": "28.12.2026 13.00", "821e19f7": "28.12.2026", "362da3b6": "29.12.2026", "445bafe2": "29.12.2026 13.00", "53df86f7": "29.12.2026", "80bfcf58": "29.12.2026", "45383e1b": "30.12.2026", "55f1bfc2": "30.12.2026", "e9394a26": "31.12.2026", "cf61ced7": "04.01.2027", "8b68c185": "04.01.2027", "915adc42": "04.01.2027", "77de54d9": "06.01.2027", "e158058d": "06.01.2027", "e2d24671": "06.01.2027", "2f71ddf4": "07.01.2027", "00fb26ce": "07.01.2027", "1606f1a2": "08.01.2027", "2f53c74a": "11.01.2027", "4090b0da": "14.01.2027", "6feffd44": "20.01.2027"};
+function duzeyBul(t) {
+  const u = t.toLocaleUpperCase('tr'), p = (/P ?94/.test(u) ? 'O' : '') + (/P ?93/.test(u) ? 'Ö' : '') + (/P ?3(?!\d)/.test(u) ? 'L' : '');
+  if (p) return p;
+  return (/ORTAÖĞRETİM|LİSE VE DENGİ|LİSE VEYA|LİSE MEZUNU/.test(u) ? 'O' : '') + (/ÖN ?LİSANS|MESLEK YÜKSEK/.test(u) ? 'Ö' : '') + (/FAKÜLTE|DÖRT YILLIK|4 YILLIK|LİSANS (MEZUN|PROGRAM|DÜZEY|EĞİTİM)/.test(u.replace(/ÖN ?LİSANS/g, '')) ? 'L' : '');
+}
+function resmi(v) {
+  const k = [];
+  for (const x of v.alt || []) {
+    if (x.ilanBaslik) k.push([x.ilanBaslik.trim(), 0, duzeyBul(x.ilanBaslik + ' ' + (x.ilanMetni || '')), x.unvan || '', x.ilanMetni || '', []]);
+    else if (x.il && k.length) { k.at(-1)[1] += Number(x.kontenjan) || 0; k.at(-1)[5].push(x.il.split(' / ')[0]); }
+  }
+  if (!k.length) return null;
+  const m = k.map(x => x[4]).join(' '), kodlar = [...new Set(m.match(/\bP(?:3|93|94)\b/g) || [])], min = m.match(/en az (\d{2}) (?:ve üzeri )?puan/i)?.[1];
+  return {k, ogr:[...new Set(k.flatMap(x => [...x[2]]))].join(''), toplam:k.reduce((t, x) => t + x[1], 0), kpss:kodlar.join(' / ') + (min ? ` en az ${min}` : '')};
+}
 // ÖSYM KPSS-2026/1 yerleştirmesinde en düşük puanlar
 const TABAN = [['Destek Personeli','O','68,86'],['Destek Personeli','Ö','75,88'],['Mühendis','L','71,59'],['Tekniker','Ö','71,34'],['Büro Personeli','L','69,23'],['Büro Personeli','Ö','72,61'],['Teknisyen','O','69,03']];
 const DUZEY = {O:'Lise', 'Ö':'Ön lisans', L:'Lisans'};
-const bilgi = a => BILGI[String(a.id).slice(0, 8)];
+const bilgi = a => { const v = kadro[a.link]; if (!v) return null; if (v._b === undefined) v._b = resmi(v); return v._b; };
+const sonGun = a => kadro[a.link]?.tarih || SON_YEDEK[String(a.id).slice(0, 8)];
 
-const zaman = son => { const [g, saat = '23.59'] = son.split(' '), [d, m, y] = g.split('.'); return new Date(`${y}-${m}-${d}T${saat.replace('.', ':')}:00+03:00`); };
+const zaman = son => { if (son.includes('-')) return new Date(son.length < 11 ? son + 'T23:59:00+03:00' : son.replace(' ', 'T').slice(0, 19) + '+03:00'); const [g, saat = '23.59'] = son.split(' '), [d, m, y] = g.split('.'); return new Date(`${y}-${m}-${d}T${saat.replace('.', ':')}:00+03:00`); };
 function kalan(a) {
-  const b = bilgi(a); if (!b) return '';
-  const ms = zaman(b.son) - Date.now();
+  const s = sonGun(a); if (!s) return '';
+  const ms = zaman(s) - Date.now();
   return ms < 0 ? 'Süre doldu' : ms < 864e5 ? 'Son 24 saat' : `${Math.floor(ms / 864e5)} gün kaldı`;
 }
 let yeni = new Set();
@@ -402,7 +392,7 @@ const canta = () => { try { return JSON.parse(localStorage.getItem('canta')) || 
 document.addEventListener('change', e => { const k = e.target.dataset.belge; if (!k) return; try { localStorage.setItem('canta', JSON.stringify({...canta(), [k]: e.target.checked})); } catch {} });
 const SOZ = ['Bugün bir test bile yeter, yeter ki başla.', 'Her deneme seni kadroya bir adım yaklaştırır.', 'Mola vermek de planın bir parçası.', 'Yanlışların, neye çalışacağını söyler.', 'Küçük adımlar da yol aldırır.', 'Son günü bekleme, belgelerini bugün hazırla.', 'Dünkünden bir soru fazla çözmen yeter.'];
 function kado() {
-  const n = Object.values(BILGI).filter(b => { const k = zaman(b.son) - Date.now(); return k > 0 && k < 1728e5; }).length;
+  const n = feed.filter(a => { const s = sonGun(a); if (!s) return false; const k = zaman(s) - Date.now(); return k > 0 && k < 1728e5; }).length;
   $('.balon').textContent = n ? `Ben Kado! Dikkat: ${n} ilanın başvurusu 48 saat içinde kapanıyor.` : 'Hoş geldin! Ben Kado. Kadronu birlikte bulalım.';
   $('#soz').textContent = 'Kado’nun günlük sözü: ' + SOZ[Math.floor(Date.now() / 864e5) % SOZ.length];
 }
@@ -430,14 +420,14 @@ const sayfaHash = () => { const k = location.hash.slice(1); if (Object.hasOwn(SA
 addEventListener('hashchange', sayfaHash);
 
 function ilanDetay(a) {
-  const b = bilgi(a), k = b ? {tablolar:[[['Unvan','Kişi','Öğrenim'], ...b.k.map(([u,c,d]) => [u, c || '-', DUZEY[d] || 'İlandan bak'])]]} : kadro[a.link] || {}, taban = b ? TABAN.filter(([u,l]) => b.k.some(([x,,d]) => x.startsWith(u) && (d ? d === l : b.ogr.includes(l)))) : [], n = a.full.match(/\d[\d.]*(?= (ADET )?(SÖZLEŞMELİ|SÜREKLİ|UZMAN|KİŞİLİK))/i)?.[0];
+  const b = bilgi(a), k = kadro[a.link] || {}, taban = b ? TABAN.filter(([u,l]) => b.k.some(([x,,d]) => BUYUK(x).startsWith(BUYUK(u)) && d.includes(l))) : [], n = b?.toplam || a.full.match(/\d[\d.]*(?= (ADET )?(SÖZLEŞMELİ|SÜREKLİ|UZMAN|KİŞİLİK))/i)?.[0];
   const tablolar = (k.tablolar || []).map(t => `<div class="tablo"><table>${t.map((r,i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`).join('');
-  const alt = (k.alt || []).map(o => `<div class="card">${Object.entries(o).map(([x,y]) => `<div><small>${esc(x.replace(/([a-zçğıöşü])([A-ZÇĞİÖŞÜ])/g, '$1 $2'))}</small>${esc(y)}</div>`).join('')}</div>`).join('');
+  const alt = (b?.k || []).map(([ad, c, d,, metin, il]) => `<div class="card"><b>${esc(ad)}</b><small>${c ? c + ' kişi, ' : ''}${[...d].map(x => DUZEY[x]).join(', ') || 'düzey için ilana bak'}${il.length ? '<br>' + esc([...new Set(il)].slice(0, 10).join(', ')) : ''}</small>${metin ? `<details><summary>Şartlar</summary><p>${esc(metin)}</p></details>` : ''}</div>`).join('');
   const eski = data.filter(r => a.institution && r.institution && r.lastMinScore && (low(a.institution).includes(low(r.institution)) || low(r.institution).includes(low(a.institution))));
   const link = (u, t) => safe(u) ? `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
-  open(`<small>${esc(baslik(a.institution))}</small><h2>${esc(baslik(a.title))}</h2><p><span class="tur">${esc(a.type)}</span> Tarih: ${esc(a.date.split('-').reverse().join('.'))}${n ? `, başlığa göre ${esc(n)} kişi` : ''}</p>${b ? `<p><b>Son başvuru: ${b.son}</b><br>KPSS şartı: ${b.kpss}</p>` : ''}
-  <div class="row">${link(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => link(u, 'PDF '+(i+1))).join('') : ''}<button data-bm="${esc(a.id)}">${followed(a.id) ? 'Takipte ✓' : 'Takibe Al'}</button>${link('https://wa.me/?text=' + encodeURIComponent(baslik(a.full) + ' ' + a.link), 'WhatsApp’ta paylaş')}${b && zaman(b.son) > Date.now() ? link(takvim(a, zaman(b.son)), 'Takvime ekle') : ''}<a href="mailto:${EPOSTA}?subject=${encodeURIComponent('Kadrola hata bildirimi')}&body=${encodeURIComponent(a.full + '\n' + a.link + '\n\nYanlış olan bilgi: ')}">Hata bildir</a></div>${rozet(a)}
-  ${!me ? '<p>Kadro tablolarını ve atama puanlarını görmek için üye olun.</p><button class="main" data-act="gateLogin">Giriş yap veya kayıt ol</button>' : `<h3>Kadrolar</h3>${tablolar + alt || '<p>Bu ilanın kadro tablosu henüz okunmadı. Resmî ilandan bakın.</p>'}${b ? `<small>Kaynak: resmî ilanların KPSS Digital özeti, 27.12.2026 (${link('https://kpss.digital/kadro-bulucu/sozlesmeli-personel-alimi/', 'özet')}, ${link('https://kamuilan.sbb.gov.tr/', 'resmî portal')}). Başvurmadan önce resmî ilandan doğrulayın.</small>` : ''}
+  open(`<small>${esc(baslik(a.institution))}</small><h2>${esc(baslik(a.title))}</h2><p><span class="tur">${esc(a.type)}</span> Tarih: ${esc(a.date.split('-').reverse().join('.'))}${n ? `, başlığa göre ${esc(n)} kişi` : ''}</p>${sonGun(a) ? `<p><b>Son başvuru: ${zaman(sonGun(a)).toLocaleString('tr-TR', {dateStyle:'long', timeStyle:'short'})}</b></p>` : ''}${b?.kpss ? `<p>KPSS: ${esc(b.kpss)}</p>` : ''}
+  <div class="row">${link(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => link(u, 'PDF '+(i+1))).join('') : ''}<button data-bm="${esc(a.id)}">${followed(a.id) ? 'Takipte ✓' : 'Takibe Al'}</button>${link('https://wa.me/?text=' + encodeURIComponent(baslik(a.full) + ' ' + a.link), 'WhatsApp’ta paylaş')}${sonGun(a) && zaman(sonGun(a)) > Date.now() ? link(takvim(a, zaman(sonGun(a))), 'Takvime ekle') : ''}<a href="mailto:${EPOSTA}?subject=${encodeURIComponent('Kadrola hata bildirimi')}&body=${encodeURIComponent(a.full + '\n' + a.link + '\n\nYanlış olan bilgi: ')}">Hata bildir</a></div>${rozet(a)}
+  ${!me ? '<p>Kadro tablolarını ve atama puanlarını görmek için üye olun.</p><button class="main" data-act="gateLogin">Giriş yap veya kayıt ol</button>' : `<h3>Kadrolar</h3>${alt + tablolar || '<p>Bu ilanın kadro tablosu henüz okunmadı. Resmî ilandan bakın.</p>'}${b ? '<small>Kaynak: Kariyer Kapısı resmî ilan verisi. Öğrenim düzeyi şart metninden otomatik çıkarılır, resmî ilandan doğrulayın.</small>' : ''}
   <h3>Geçmiş atama puanı</h3>${b?.kpss === 'yok' ? '<p>Bu alımda KPSS puanı kullanılmıyor.</p>' : taban.length ? `<div class="tablo"><table><tr><th>Unvan</th><th>Düzey</th><th>Son yerleşenin puanı</th></tr>${taban.map(([u,l,p]) => `<tr><td>${u}</td><td>${DUZEY[l]}</td><td><b>${p}</b></td></tr>`).join('')}</table></div><small>ÖSYM KPSS-2026/1 merkezi yerleştirmesinde aynı unvan. Bu ilanın taban puanı değildir, fikir verir.</small>` : eski.length ? `<div class="tablo"><table><tr><th>Unvan</th><th>Dönem</th><th>En düşük puan</th><th>Kontenjan</th></tr>${eski.map(r => `<tr><td>${esc(r.title)}</td><td>${esc(r.period)}</td><td><b>${num(r.lastMinScore)}</b> ${band(r.lastMinScore)}</td><td>${num(r.quota)}</td></tr>`).join('')}</table></div>` : '<p>Bu bilgi ilanda yer almıyor ve elimizde bu kurum için kayıtlı bir puan yok. <a class="chip" href="https://www.osym.gov.tr" target="_blank" rel="noopener">ÖSYM sonuçlarına bak</a></p>'}
   ${b && taban.length ? puanim(b, taban) : ''}<details><summary>Başvuru çantam</summary>${BELGE.map((t,i) => `<label class="isaret"><input type="checkbox" data-belge="${esc(a.id)}:${i}" ${canta()[a.id+':'+i] ? 'checked' : ''}> ${t}</label>`).join('')}<small>Genel listedir, istenen belgeleri resmî ilandan kontrol et.</small></details>
   ${metinler[a.link] ? `<details><summary>İlan metni</summary><p>${esc(metinler[a.link].slice(0, 4000))}</p></details>` : ''}`}`, 'detail');
@@ -548,7 +538,7 @@ const setFeed = (list, info) => {
     return {feed:true, full:x.title, id:x.link.split('=').pop(), institution:rest.length ? first : '', title:rest.join(' - ') || first, type:x.type, date:x.date, link:x.link, status:'active'}; });
   $('#iInfo').textContent = info; yeniBul(); render();
 };
-fetch('kadro.json', {cache:'no-store'}).then(r => r.json()).then(j => { kadro = j; }).catch(() => {});
+fetch('kadro.json', {cache:'no-store'}).then(r => r.json()).then(j => { kadro = j; render(); }).catch(() => {});
 fetch('icerik.json', {cache:'no-store'}).then(r => r.json()).then(j => { metinler = j; ic = Object.fromEntries(Object.entries(j).map(([k, v]) => [k, v.toLocaleUpperCase('tr')])); render(); }).catch(() => {});
 fetch('pdf.json', {cache:'no-store'}).then(r => r.json()).then(j => { pdfs = j; render(); }).catch(() => {});
 fetch('ilanlar.json', {cache:'no-store'}).then(r => r.json())
