@@ -597,5 +597,39 @@ api = {login:yok, register:yok, google:yok, logout:yok, saveUser:yok, removeMe:y
 try { api = DEMO ? demoApi(onUser, onData) : await fbApi(onUser, onData); api.start(); }
 catch (e) { onUser(null); toast('Giriş servisi yüklenemedi. İlanlara yine de göz atabilirsiniz.'); }
 </script>
+ <script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+
+  const VAPID_KEY = "BC6g4WF3wGbQofoRRve7ORY61ltYDaJoBHX89hA3BkNqyauVQRD0FdZUBLtLD5i7fPiYiiTjlLAn1uxs3GKRPgI";
+
+  async function initPushNotifications() {
+    if (!("Notification" in window) || !("serviceWorker" in navigator)) return;
+    try {
+      const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') return;
+
+      const app = getApps().length ? getApps()[0] : initializeApp(window.firebaseConfig);
+      const messaging = getMessaging(app);
+      const token = await getToken(messaging, {
+        vapidKey: VAPID_KEY,
+        serviceWorkerRegistration: reg
+      });
+
+      if (token) {
+        console.log("FCM Bildirim Token:", token);
+        localStorage.setItem('kadrola_fcm_token', token);
+      }
+    } catch (err) {
+      console.warn("Bildirim kurulum hatası:", err);
+    }
+  }
+
+  // Kullanıcı siteyle ilk etkileşime girdiğinde (tıklama vs.) izin iste
+  window.addEventListener('load', () => {
+    setTimeout(initPushNotifications, 4000);
+  });
+</script> 
 </body>
 </html>
