@@ -13,6 +13,28 @@ window.firebaseConfig = {
   messagingSenderId: "1033641011587",
   appId: "1:1033641011587:web:a3c34153f1e4f4990a2eb6"
 };
+// ▼▼ Shopier Premium Ayarları (kendi ürün linklerini ve fiyatlarını gir) ▼▼
+window.PREMIUM_CONFIG = {
+  plans: [
+    { id: "1_aylik", name: "Kadrola Premium", days: 30, price: "1 Aylık", note: "Tek seferlik ödeme", url: "https://www.shopier.com/kadrola/54837584", popular: true }
+    // Diğer paketleri açınca aşağıdaki satırların başındaki // işaretini kaldırıp linkleri gir:
+    // ,{ id: "3_aylik", name: "3 Aylık", days: 90, price: "3 Aylık", note: "İndirimli paket", url: "https://www.shopier.com/URUN_LINKINIZ_3AY" }
+    // ,{ id: "yillik",  name: "Yıllık",  days: 365, price: "Yıllık", note: "En avantajlı", url: "https://www.shopier.com/URUN_LINKINIZ_12AY" }
+  ],
+  // Ücretsiz hesapta aynı anda takip edilebilecek en fazla ilan sayısı
+  maxFreeBookmarks: 3,
+  // Hangi özellikler Premium üyelik istesin? (true = kilitli, false = ücretsiz)
+  features: {
+    puanKarsilastirma: true,
+    sartAnaliz: true,
+    karsilastir: true,
+    pdfLinks: true,
+    kadroTablo: false,
+    reklamsiz: true,
+    sinirsizTakip: true,
+    anlikBildirim: true
+  }
+};
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f56d8"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest">
@@ -85,6 +107,39 @@ main{animation:rise .6s ease 1.7s both}
 .sure.yeni{background:#1f56d8;color:#fff}
 body:not(.preview) .ad{display:none}
 #ipucu,#cerez{position:fixed;left:12px;right:12px;bottom:84px;max-width:360px;margin-left:auto;z-index:8;display:grid;gap:8px;background:#fff;border:2px solid var(--acc);border-radius:18px;padding:12px 16px;box-shadow:0 12px 32px #102a8333}
+.prem-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+.prem-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#102a83,#1f56d8);color:#fff;border-radius:20px;padding:16px 18px;margin:12px 0;box-shadow:0 10px 26px #102a8326}
+.prem-cta small{color:#d5ecff}.prem-cta button{background:#fff;color:#102a83;border:0;font-weight:800}
+.prem-lock{background:#eef4ff;border:1.5px dashed #93b4f5;border-radius:16px;padding:14px 16px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.prem-lock small{color:#3b4f78}
+.prem-plans{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0}
+.prem-plan{border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fff;position:relative}
+.prem-plan.pop{border-color:var(--acc);background:#f4f8ff;box-shadow:0 8px 22px #1f56d81f}
+.prem-plan .tag{align-self:start;font-size:11px;font-weight:800;background:#1f56d8;color:#fff;border-radius:99px;padding:2px 8px}
+.prem-plan b.fiyat{font-size:24px;color:var(--acc);font-family:'Bricolage Grotesque',Manrope,sans-serif}
+.prem-copy{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#f4f8ff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.prem-copy code{font-weight:800;color:#102a83;word-break:break-all;flex:1;min-width:140px}
+.prem-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px;font-size:14px}
+.prem-list li{display:flex;gap:8px;align-items:flex-start}
+.prem-list li::before{content:"✓";color:var(--up);font-weight:800;flex:none}
+.prem-free{font-size:13px;color:var(--mute);background:#f4f8ff;border-radius:12px;padding:8px 12px;margin:8px 0}
+.user-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
+.user-row:last-child{border-bottom:0}
+body.is-prem .ad{display:none!important}
+.hdr-actions{display:flex;gap:6px;align-items:center}
+.prem-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:0;font-weight:800;white-space:nowrap;padding:8px 12px;font-size:13px;min-height:40px}
+.sart-grid{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:8px 0}
+.sart-item{border-radius:12px;padding:8px 10px;font-size:13px;display:flex;gap:6px;align-items:flex-start;border:1px solid var(--line);background:#f8fbff}
+.sart-item.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.sart-item.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.sart-item.bad{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.status-sel{min-height:36px;padding:4px 10px;font-size:13px;border-radius:10px;font-weight:600}
+.alert-bar{background:#fff1ed;border:1.5px solid #f59e85;color:#9a2f15;border-radius:16px;padding:10px 14px;margin:10px 0;font-size:14px}
+#cmpBar{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:7;background:#102a83;color:#fff;border-radius:99px;padding:8px 12px;display:flex;gap:8px;align-items:center;box-shadow:0 12px 30px #0b1d4a4d;white-space:nowrap}
+#cmpBar button{min-height:34px;padding:4px 12px;font-size:13px;border-radius:99px;border:0}
+#cmpBar button.go{background:#f59e0b;color:#fff;font-weight:800}
+#cmpBar button.clr{background:#ffffff24;color:#fff}
+@media(max-width:640px){.hdr-actions{gap:4px}#authBtn{padding:8px 10px;font-size:13px;min-height:40px}.prem-btn{padding:8px 10px;font-size:12px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4876302338039836"
      crossorigin="anonymous"></script>
@@ -112,7 +167,7 @@ body:not(.preview) .ad{display:none}
 <small id="soz"></small><small>Uygulama gibi kullanmak için tarayıcı menüsünden “Ana ekrana ekle”yi seç.</small><div class="yasal"><button type="button" data-sayfa="hakkinda">Hakkında ve iletişim</button><button type="button" data-sayfa="gizlilik">Gizlilik ve KVKK</button><button type="button" data-sayfa="kosullar">Kullanım koşulları</button></div></div>
 <header><div class="logo">Kadro<span>la</span></div>
 <nav><a href="#home">Keşfet</a><a href="#duyurular">Duyurular</a><a href="#panel">Sana Özel</a><a href="#admin" id="adminLink" hidden>Yönetim</a></nav>
-<button id="authBtn" data-act="auth">Giriş yap</button></header>
+<div class="hdr-actions"><button type="button" id="premHdrBtn" class="prem-btn" data-act="premium">★ Premium Al</button><button id="authBtn" data-act="auth">Giriş yap</button></div></header>
 <main>
 <small id="demo" hidden>Demo modu: hesabın yalnızca bu cihazda saklanır.</small>
 
@@ -145,6 +200,12 @@ body:not(.preview) .ad{display:none}
 <textarea name="notes" placeholder="Dönem notu"></textarea>
 <div class="row"><button class="main">Kadroyu kaydet</button><button type="reset">Formu temizle</button><button type="button" data-act="export">JSON Dışa Aktar</button></div>
 </form>
+<div class="card" style="margin-top:16px">
+<h3>Üyelikler (Shopier Manuel Onay)</h3>
+<small>Ödeme geldiğinde kullanıcı e-postasını aratıp tek tıkla süre ekleyebilirsin. Webhook aktif olunca bu işlem otomatik çalışır.</small>
+<div class="row" style="margin-top:6px"><input id="userSearch" type="search" placeholder="E-posta veya ad ara..." style="flex:1;min-width:200px"><button type="button" data-act="loadUsers">Listeyi yenile</button></div>
+<div id="adminUsers"><small>Kullanıcı listesini yüklemek için “Listeyi yenile”ye tıkla.</small></div>
+</div>
 <div class="grid" id="adminList"></div>
 </section>
 </main>
@@ -152,6 +213,7 @@ body:not(.preview) .ad{display:none}
 <div id="cerez" hidden><span>Reklam göstermek için çerez kullanmamıza izin verir misin?</span><div class="row"><button class="main" data-act="cevet">İzin ver</button><button data-act="chayir">Reddet</button></div></div>
 <footer><small>Kadrola, kamu personel alımı ilanlarını ve ÖSYM duyurularını tek yerde toplayan bağımsız bir sitedir.</small><small>Bu site ÖSYM veya herhangi bir kamu kurumuna bağlı değildir. Bant göstergeleri bilgilendirme amaçlıdır, atama garantisi vermez. Resmî kılavuzları esas alın.</small><div class="yasal"><button type="button" data-sayfa="hakkinda">Hakkında ve iletişim</button><button type="button" data-sayfa="gizlilik">Gizlilik ve KVKK</button><button type="button" data-sayfa="kosullar">Kullanım koşulları</button></div></footer>
 <dialog id="dlg"><div id="dlgBody"></div><button data-act="close">Kapat</button></dialog>
+<div id="cmpBar" hidden></div>
 <div id="toast" role="status"></div>
 
 <script type="module">
@@ -161,7 +223,12 @@ const LEVELS = ['Ortaöğretim','Ön Lisans','Lisans'];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const low = s => String(s ?? '').trim().toLocaleLowerCase('tr');
 const num = n => Number(n).toLocaleString('tr-TR', {maximumFractionDigits:3});
-const blank = (email, name) => ({displayName:name||'', email, educationLevel:'', branch:'', score:null, branchRank:null, role:'user', bookmarks:{}, createdAt:new Date().toISOString()});
+const blank = (email, name) => ({displayName:name||'', email, educationLevel:'', branch:'', score:null, branchRank:null, birthYear:null, role:'user', bookmarks:{}, bookmarkStatus:{}, isPremium:false, premiumUntil:null, premiumPlan:'', createdAt:new Date().toISOString()});
+const PCFG = window.PREMIUM_CONFIG || {plans:[], features:{}};
+const isPrem = u => !!u && (u.role === 'admin' || (u.isPremium && u.premiumUntil && new Date(u.premiumUntil).getTime() > Date.now()));
+const premLocked = key => !!PCFG.features?.[key] && !isPrem(me);
+const premDate = u => u?.premiumUntil ? new Date(u.premiumUntil).toLocaleDateString('tr-TR', {dateStyle:'medium'}) : '';
+const premDaysLeft = u => u?.premiumUntil ? Math.max(0, Math.ceil((new Date(u.premiumUntil).getTime() - Date.now()) / 864e5)) : 0;
 
 const SEED = [];
 
@@ -184,7 +251,19 @@ function demoApi(onUser, onData) {
     async removeMe() { delete db.users[db.session]; db.session = null; emit(); },
     async saveUser(p) { Object.assign(db.users[db.session], p); emit(); },
     async saveAd(id, d) { if (id) Object.assign(db.assignments.find(a => a.id === id), d); else db.assignments.push({id:'a'+Date.now(), ...d}); emit(); },
-    async delAd(id) { db.assignments = db.assignments.filter(a => a.id !== id); emit(); }
+    async delAd(id) { db.assignments = db.assignments.filter(a => a.id !== id); emit(); },
+    async listUsers() { return Object.entries(db.users).map(([id, u]) => ({uid:id, ...structuredClone(u)})); },
+    async setUserPremium(targetUid, days) {
+      const u = db.users[targetUid]; if (!u) return;
+      if (days <= 0) { u.isPremium = false; u.premiumUntil = null; u.premiumPlan = ''; }
+      else {
+        const cur = u.premiumUntil ? new Date(u.premiumUntil).getTime() : 0;
+        const base = cur > Date.now() ? cur : Date.now();
+        u.isPremium = true; u.premiumUntil = new Date(base + days * 864e5).toISOString();
+        u.premiumPlan = days >= 365 ? 'yillik' : days >= 90 ? '3_aylik' : '1_aylik';
+      }
+      emit();
+    }
   };
 }
 
@@ -216,7 +295,21 @@ async function fbApi(onUser, onData) {
     },
     saveUser: p => F.updateDoc(me(), p),
     saveAd: (id,d) => id ? F.updateDoc(ref(id), d) : F.addDoc(col, d),
-    delAd: id => F.deleteDoc(ref(id))
+    delAd: id => F.deleteDoc(ref(id)),
+    listUsers: async () => (await F.getDocs(F.collection(fs, 'users'))).docs.map(d => ({uid:d.id, ...d.data()})),
+    setUserPremium: async (targetUid, days) => {
+      const r = F.doc(fs, 'users', targetUid);
+      if (days <= 0) return F.updateDoc(r, {isPremium:false, premiumUntil:null, premiumPlan:'', updatedAt:new Date().toISOString()});
+      const snap = await F.getDoc(r);
+      const cur = snap.data()?.premiumUntil ? new Date(snap.data().premiumUntil).getTime() : 0;
+      const base = cur > Date.now() ? cur : Date.now();
+      return F.updateDoc(r, {
+        isPremium: true,
+        premiumUntil: new Date(base + days * 864e5).toISOString(),
+        premiumPlan: days >= 365 ? 'yillik' : days >= 90 ? '3_aylik' : '1_aylik',
+        updatedAt: new Date().toISOString()
+      });
+    }
   };
 }
 
@@ -264,15 +357,86 @@ const followed = id => me?.bookmarks?.[id] !== undefined;
 const band = min => me?.score == null || !min ? '' : me.score >= min + 2 ? 'Üst Bant' : me.score >= min - 2 ? 'Sınır Bant' : 'Yakın Takip';
 const delta = a => { const d = a.quota - a.prevQuota; return `<span class="${d>0?'up':d<0?'down':''}">${d>0?'▲ +'+d:d<0?'▼ '+d:'Değişmedi'}</span>`; };
 const pool = () => [...data, ...feed];
+const BM_STATES = ['İnceliyorum','Belgeler Hazır','Başvurdum','Sonuç Bekliyorum'];
+let cmpIds = [], bmFilter = '';
+const getTextForAd = a => {
+  const b = bilgi(a);
+  return [a.full || a.title || '', metinler[a.link] || '', ...(b?.k || []).map(x => x[0] + ' ' + x[3] + ' ' + x[4])].join(' ');
+};
+function extractSart(a) {
+  const raw = getTextForAd(a);
+  const lowTxt = raw.toLocaleLowerCase('tr');
+  const upTxt = raw.toLocaleUpperCase('tr');
+  const kpssMin = Number((raw.match(/en\s+az\s+(\d{2}(?:[.,]\d{1,2})?)\s*(?:ve\s+üzeri\s*)?puan/i)?.[1] || '').replace(',', '.')) || null;
+  const yasM = raw.match(/(\d{2})\s*yaşını\s*doldurmamış|en\s*fazla\s*(\d{2})\s*yaş|(\d{2})\s*yaşından\s*gün\s*almamış/i);
+  const yasMax = yasM ? Number(yasM[1] || yasM[2] || yasM[3]) : null;
+  const puanTurleri = [...new Set(upTxt.match(/P(?:3|93|94)/g) || [])];
+  const yds = /(YDS|E-YDS|YÖKDİL|KPDS|YABANCI DİL)/.test(upTxt);
+  const askerlik = /askerlik|muvazzaf/.test(lowTxt);
+  const ehliyet = /ehliyet|sürücü belgesi|[abcde]\s*sınıfı\s*(ehliyet|sürücü)/i.test(raw);
+  const mulakat = /mülakat|sözlü\s+sınav|uygulamalı\s+sınav/.test(lowTxt);
+  return { kpssMin, yasMax, puanTurleri, yds, askerlik, ehliyet, mulakat };
+}
+function sartHtml(a) {
+  if (premLocked('sartAnaliz')) {
+    return '<div class="prem-lock"><div><b>Otomatik “Neden Uygun Değilim?” analizi Premium’da</b><small>KPSS alt puanı, yaş sınırı, YDS, ehliyet, askerlik ve mülakat şartlarını tek bakışta gör.</small></div><button type="button" class="main" data-act="premium">Premium Al</button></div>';
+  }
+  const s = extractSart(a), items = [];
+  if (s.kpssMin) {
+    if (me?.score != null) {
+      const ok = me.score >= s.kpssMin;
+      items.push([ok ? 'ok' : 'bad', ok ? '✓' : '✕', `KPSS en az ${s.kpssMin} (senin: ${num(me.score)})`]);
+    } else items.push(['warn', '!', `KPSS en az ${s.kpssMin} puan`]);
+  } else items.push(['ok', '•', s.puanTurleri.length ? `Puan türü: ${s.puanTurleri.join(' / ')}` : 'İlanda sabit alt puan belirtilmemiş']);
+  if (s.yasMax) {
+    if (me?.birthYear) {
+      const yas = new Date().getFullYear() - Number(me.birthYear);
+      const ok = yas <= s.yasMax;
+      items.push([ok ? 'ok' : 'bad', ok ? '✓' : '✕', `Yaş sınırı: en fazla ${s.yasMax} (yaklaşık ${yas})`]);
+    } else items.push(['warn', '!', `Yaş sınırı: en fazla ${s.yasMax}`]);
+  }
+  if (s.yds) items.push(['warn', '!', 'Yabancı dil / YDS şartı geçiyor']);
+  if (s.ehliyet) items.push(['warn', '!', 'Ehliyet / sürücü belgesi şartı geçiyor']);
+  if (s.askerlik) items.push(['warn', '!', 'Askerlik şartı metinde yer alıyor']);
+  items.push([s.mulakat ? 'warn' : 'ok', s.mulakat ? '!' : '✓', s.mulakat ? 'Sözlü sınav / mülakat bilgisi var' : 'Metinde mülakat ifadesi bulunamadı']);
+  return `<div class="sart-grid">${items.map(([c, icn, t]) => `<div class="sart-item ${c}"><b>${icn}</b><span>${esc(t)}</span></div>`).join('')}</div><small>Otomatik metin taramasıdır; başvuru öncesi resmî ilanı mutlaka doğrula.</small>`;
+}
+function renderCmpBar() {
+  const bar = $('#cmpBar'); if (!bar) return;
+  if (!cmpIds.length) { bar.hidden = true; return; }
+  bar.hidden = false;
+  bar.innerHTML = `<span>${cmpIds.length} ilan seçili</span><button type="button" class="go" data-act="openCmp">Karşılaştır</button><button type="button" class="clr" data-act="clearCmp">Temizle</button>`;
+}
+function openCompareModal() {
+  if (premLocked('karsilastir')) return premiumModal();
+  const list = cmpIds.map(id => pool().find(x => x.id === id)).filter(Boolean);
+  if (!list.length) return toast('Karşılaştırmak için en az 1 ilan seç.');
+  const rows = [
+    ['Kurum', a => esc(baslik(a.institution || '—'))],
+    ['İlan türü', a => esc(a.type || '—')],
+    ['Son başvuru', a => esc(kalan(a) || 'Belirtilmemiş')],
+    ['Kontenjan', a => esc(String(bilgi(a)?.toplam || a.quota || 'İlana bak'))],
+    ['KPSS alt puan', a => { const s = extractSart(a); return s.kpssMin ? `En az ${s.kpssMin}` : (s.puanTurleri.join(' / ') || 'Belirtilmemiş'); }],
+    ['Yaş sınırı', a => { const s = extractSart(a); return s.yasMax ? `En fazla ${s.yasMax}` : 'Belirtilmemiş'; }],
+    ['YDS / Dil', a => extractSart(a).yds ? 'Var' : 'Yok / Belirtilmemiş'],
+    ['Ehliyet', a => extractSart(a).ehliyet ? 'Var' : 'Yok / Belirtilmemiş'],
+    ['Mülakat / Sözlü', a => extractSart(a).mulakat ? 'Var' : 'Belirtilmemiş'],
+    ['PDF Sayısı', a => String((pdfs[a.link] || []).length)]
+  ];
+  open(`<h2>İlan Karşılaştırma</h2><small>Seçili ${list.length} ilan yan yana:</small><div class="tablo"><table><tr><th>Özellik</th>${list.map(a => `<th>${esc(baslik(a.title).slice(0, 48))}</th>`).join('')}</tr>${rows.map(([lbl, fn]) => `<tr><td><b>${lbl}</b></td>${list.map(a => `<td>${fn(a)}</td>`).join('')}</tr>`).join('')}</table></div>`, 'detail');
+  dlg.scrollTop = 0;
+}
 const safe = u => /^https?:\/\//.test(u);
 function card(a, own, note) {
   const out = (u, t) => safe(u) ? `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
-  const foot = `${note ? `<textarea id="n-${esc(a.id)}" maxlength="300" placeholder="Kişisel notunuz" aria-label="Kişisel not">${esc(me.bookmarks[a.id])}</textarea><button data-note="${esc(a.id)}">Notu kaydet</button>` : ''}
-  <div class="row">${a.feed ? '' : `<button data-open="${esc(a.id)}">Detay</button>`}<button class="${followed(a.id)?'':'main'}" data-bm="${esc(a.id)}">${followed(a.id)?(note?'Listeden çıkar':'Takipte ✓'):'Takibe Al'}</button></div></article>`;
+  const curSt = me?.bookmarkStatus?.[a.id] || 'İnceliyorum';
+  const cmpOn = cmpIds.includes(a.id);
+  const foot = `${note ? `<div class="row" style="margin-top:4px"><select class="status-sel" data-bstatus="${esc(a.id)}" aria-label="Başvuru durumu">${BM_STATES.map(s => `<option ${curSt===s?'selected':''}>${s}</option>`).join('')}</select></div><textarea id="n-${esc(a.id)}" maxlength="300" placeholder="Kişisel notunuz" aria-label="Kişisel not">${esc(me.bookmarks[a.id])}</textarea><button data-note="${esc(a.id)}">Notu kaydet</button>` : ''}
+  <div class="row">${a.feed ? '' : `<button data-open="${esc(a.id)}">Detay</button>`}<button class="${followed(a.id)?'':'main'}" data-bm="${esc(a.id)}">${followed(a.id)?(note?'Listeden çıkar':'Takipte ✓'):'Takibe Al'}</button><button type="button" class="${cmpOn?'main':''}" data-cmp="${esc(a.id)}">${cmpOn?'Seçildi ✓':'+ Kıyasla'}</button></div></article>`;
   const n = a.feed && (bilgi(a)?.toplam || a.full.toLocaleUpperCase('tr').match(/(?<![\d./-])(\d{1,3}(?:\.\d{3})+|\d{1,3})\s+(?:ADET\s+|KİŞİLİK\s+)?(?:SÖZLEŞMELİ|SÜREKLİ|UZMAN|MÜFETTİŞ)/)?.[1]);
   if (a.feed) {
     const [, m, d] = a.date.split('-'), w = uygun(a);
-    return `<article class="bilet ${kalan(a) === 'Süre doldu' ? 'old' : ''}" data-id="${esc(a.id)}"><div class="kocan"><b>${esc(d)}</b><small>${AY[m - 1] || ''}</small>${me && n ? `<em>${n} kişi</em>` : ''}</div><div class="body"><small>${esc(baslik(a.institution))}</small><h3>${esc(baslik(a.title))}</h3><span class="tur">${esc(a.type)}</span>${rozet(a)}${bilgi(a) ? `<small><b>Kadrolar:</b> ${esc(bilgi(a).k.slice(0, 3).map(x => x[0]).join(', '))}${bilgi(a).k.length > 3 ? ` ve ${bilgi(a).k.length - 3} grup daha` : ''}</small>` : ''}${w ? `<span class="chip">✓ Sana uygun: ${esc(bilgi(a) ? w : baslik(w))}</span>` : ''}<button class="main" data-open="${esc(a.id)}">Ayrıntılar ve kadrolar</button>${out(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => out(u, 'PDF '+(i+1))).join('') : ''}${foot.replace('</article>', '</div></article>')}`;
+    return `<article class="bilet ${kalan(a) === 'Süre doldu' ? 'old' : ''}" data-id="${esc(a.id)}"><div class="kocan"><b>${esc(d)}</b><small>${AY[m - 1] || ''}</small>${me && n ? `<em>${n} kişi</em>` : ''}</div><div class="body"><small>${esc(baslik(a.institution))}</small><h3>${esc(baslik(a.title))}</h3><span class="tur">${esc(a.type)}</span>${rozet(a)}${bilgi(a) ? `<small><b>Kadrolar:</b> ${esc(bilgi(a).k.slice(0, 3).map(x => x[0]).join(', '))}${bilgi(a).k.length > 3 ? ` ve ${bilgi(a).k.length - 3} grup daha` : ''}</small>` : ''}${w ? `<span class="chip">✓ Sana uygun: ${esc(bilgi(a) ? w : baslik(w))}</span>` : ''}<button class="main" data-open="${esc(a.id)}">Ayrıntılar ve kadrolar</button>${out(a.link, 'Resmî ilanı aç')}${me && !premLocked('pdfLinks') ? (pdfs[a.link] || []).map((u,i) => out(u, 'PDF '+(i+1))).join('') : ''}${foot.replace('</article>', '</div></article>')}`;
   }
   return `<article class="card ${a.status==='archived'?'old':''}">
   <small>${esc(a.institution)}, ${esc(a.city)}${a.status==='archived'?' (arşiv)':''}</small>
@@ -305,6 +469,7 @@ const profileForm = () => `<form class="prof">
 <label>Unvan veya bölüm (isteğe bağlı)<input name="keyword" value="${esc(me.keyword)}" placeholder="ör. elektrik, hemşire, restoratör"></label>
 <label>KPSS puanı<input name="score" type="number" step="0.001" min="0" max="100" value="${esc(me.score)}"></label>
 <label>Branş sıralaması<input name="branchRank" type="number" min="1" value="${esc(me.branchRank)}"></label>
+<label>Doğum yılı (yaş şartı kontrolü için)<input name="birthYear" type="number" min="1950" max="2012" placeholder="ör. 2001" value="${esc(me.birthYear)}"></label>
 <button class="main">Profili kaydet</button></form>`;
 
 function renderPanel() {
@@ -314,15 +479,39 @@ function renderPanel() {
   const other = pool().filter(a => (belki(a) || genel(a)) && kalan(a) !== 'Süre doldu');
   const list = (l, empty, note) => `<div class="grid">${l.map(a => card(a, true, note)).join('') || `<p>${empty}</p>`}</div>`;
   const body = tab === 'mine' ? `<h3>Sana uygun (${mine.length})</h3>${mine.some(a => yeni.has(a.id)) ? `<p class="chip">Son ziyaretinden beri ${mine.filter(a => yeni.has(a.id)).length} yeni uygun ilan var.</p>` : ''}<small>${feed.filter(a => ic[a.link] || bilgi(a)).length}/${feed.length} ilanın kadroları okundu.</small>${list(mine, 'Taranan ilanlarda alanın geçmiyor. Aşağıdakilerin detayına bak.')}<h3>Kadrosunu ya da düzeyini kontrol et (${other.length})</h3><small>Bunlarda düzeyine uygunluk kesinleşmedi, resmî ilana bak.</small>${list(other, 'İlan yok.')}`
-    : tab === 'saved' ? list(saved, 'Listen boş. Keşfet’ten bir ilanı takibe al.', true)
+    : tab === 'saved' ? `<div class="chips" style="padding-top:4px">${['',...BM_STATES].map(s => `<button type="button" class="${bmFilter===s?'main':''}" data-bmf="${s}">${s || 'Tümü'} (${s ? saved.filter(a => (me.bookmarkStatus?.[a.id]||'İnceliyorum')===s).length : saved.length})</button>`).join('')}</div>${list(saved.filter(a => !bmFilter || (me.bookmarkStatus?.[a.id]||'İnceliyorum')===bmFilter), 'Bu durumda ilan yok.', true)}`
     : `<div class="card">${profileForm()}<button data-act="sil">Hesabımı sil</button></div>`;
-  $('#panel').innerHTML = `<h1>Merhaba ${esc(me.displayName || me.email)}</h1>
-  <div class="ozet"><div class="card"><b>${mine.length}</b><small>sana uygun</small></div><div class="card"><b>${saved.length}</b><small>takipte</small></div><div class="card"><b>${esc(me.branch || 'Alan seç')}</b><small>${esc(me.educationLevel)}</small></div></div>
+  const limitTxt = premLocked('sinirsizTakip') ? ` / ${PCFG.maxFreeBookmarks || 3}` : '';
+  const urgentSaved = saved.filter(a => { const s = sonGun(a); if (!s) return false; const ms = zaman(s) - Date.now(); return ms > 0 && ms < 1728e5; });
+  const urgentBanner = urgentSaved.length ? `<div class="alert-bar"><b>Dikkat!</b> Takip ettiğin <b>${urgentSaved.length}</b> ilanın başvurusu 48 saat içinde kapanıyor: ${urgentSaved.map(a => esc(baslik(a.title))).slice(0,2).join(', ')}.</div>` : '';
+  const premBar = isPrem(me)
+    ? `<div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0"><div><span class="prem-badge">★ Kadrola Premium</span><small style="margin-top:4px">${me.role === 'admin' ? 'Yönetici hesabı (sınırsız erişim)' : `Bitiş: ${premDate(me)} (${premDaysLeft(me)} gün kaldı)`}</small></div><button type="button" data-act="premium">Süreyi uzat</button></div>`
+    : `<div class="prem-cta"><div><b>Kadrola Premium’a geç</b><small>Anlık branş bildirimi, puan analizi, direkt PDF, sınırsız takip ve reklamsız görünüm.</small></div><button type="button" data-act="premium">Neler var?</button></div>`;
+  $('#panel').innerHTML = `<h1>Merhaba ${esc(me.displayName || me.email)} ${isPrem(me) ? '<span class="prem-badge">PRO</span>' : ''}</h1>
+  ${premBar}${urgentBanner}
+  <div class="ozet"><div class="card"><b>${mine.length}</b><small>sana uygun</small></div><div class="card"><b>${saved.length}${limitTxt}</b><small>takipte</small></div><div class="card"><b>${esc(me.branch || 'Alan seç')}</b><small>${esc(me.educationLevel)}</small></div></div>
   <div class="row">${[['mine','Sana Özel'],['saved','Takip Listem'],['profile','Profil Ayarları']].map(([k,t]) => `<button class="${tab===k?'main':''}" data-tab="${k}">${t}</button>`).join('')}</div>
   ${body}<div class="ad" data-size="Panel altı tek banner">Reklam</div>`;
 }
+let adminUserCache = [];
+function renderAdminUsers() {
+  const el = $('#adminUsers'); if (!el) return;
+  if (!adminUserCache.length) { el.innerHTML = '<small>Kullanıcı listesini görmek için “Listeyi yenile”ye tıkla.</small>'; return; }
+  const q = low($('#userSearch')?.value || '');
+  const list = adminUserCache.filter(u => !q || low(u.email + ' ' + u.displayName).includes(q));
+  el.innerHTML = list.map(u => {
+    const active = isPrem(u);
+    const st = u.role === 'admin' ? '<span class="prem-badge">Admin</span>' : active ? `<span class="prem-badge">Premium · ${premDate(u)}</span>` : '<small>Ücretsiz</small>';
+    return `<div class="user-row"><div><b>${esc(u.displayName || 'İsimsiz')}</b><small>${esc(u.email)}</small>${st}</div><div class="row" style="margin-top:0"><button type="button" data-puid="${esc(u.uid)}" data-pdays="30">+30g</button><button type="button" data-puid="${esc(u.uid)}" data-pdays="90">+90g</button><button type="button" data-puid="${esc(u.uid)}" data-pdays="365">+365g</button>${active && u.role !== 'admin' ? `<button type="button" data-puid="${esc(u.uid)}" data-pdays="0">İptal</button>` : ''}</div></div>`;
+  }).join('') || '<small>Eşleşen kullanıcı yok.</small>';
+}
+async function loadAdminUsers() {
+  try { adminUserCache = await api.listUsers(); renderAdminUsers(); toast(`${adminUserCache.length} kullanıcı yüklendi`); }
+  catch (e) { fail(e); }
+}
 function renderAdmin() {
   $('#adminList').innerHTML = data.map(a => `<div class="card"><h3>${esc(a.title)}</h3><small>${esc(a.institution)}, ${esc(a.city)} (${a.status==='active'?'aktif':'arşiv'})</small><div class="row"><button data-edit="${esc(a.id)}">Düzenle</button><button data-arch="${esc(a.id)}">${a.status==='active'?'Arşivle':'Aktif yap'}</button><button data-del="${esc(a.id)}">Sil</button></div></div>`).join('');
+  renderAdminUsers();
 }
 
 function route() {
@@ -336,6 +525,9 @@ function route() {
 function render() {
   $('#adminLink').hidden = me?.role !== 'admin';
   $('#authBtn').textContent = me ? 'Çıkış yap' : 'Giriş yap';
+  const ph = $('#premHdrBtn'); if (ph) ph.textContent = isPrem(me) ? '★ PRO' : '★ Premium Al';
+  renderCmpBar();
+  document.body.classList.toggle('is-prem', isPrem(me) && !!PCFG.features?.reklamsiz);
   $('#gate').hidden = !ready || !!me || browsing;
   kado(); fillFilters(); renderList(); renderPanel(); renderAdmin(); route();
 }
@@ -347,10 +539,38 @@ const authModal = () => open(`<h2>Giriş yap veya kayıt ol</h2><form id="authF"
 <small class="err down"></small><button class="main" value="in">Giriş yap</button><button value="up">Kayıt ol</button></form>
 <button data-act="google">Google ile devam et</button><small>Üye olmadan önce aşağıdaki metinleri oku.</small><div class="yasal"><button type="button" data-sayfa="hakkinda">Hakkında ve iletişim</button><button type="button" data-sayfa="gizlilik">Gizlilik ve KVKK</button><button type="button" data-sayfa="kosullar">Kullanım koşulları</button></div>`, 'auth');
 
+function premiumModal() {
+  const emailBox = me
+    ? `<div class="prem-copy"><small style="width:100%">Shopier ödeme ekranındaki <b>Sipariş Notu</b> alanına bu e-postayı yapıştır:</small><code id="copyEmail">${esc(me.email)}</code><button type="button" class="main" data-act="copyEmail">Kopyala</button></div>`
+    : `<div class="prem-lock"><div><b>Önce giriş yap</b><small>Ödemenin hesabına tanımlanması için e-postanla giriş yapmalısın.</small></div><button type="button" class="main" data-act="gateLogin">Giriş yap</button></div>`;
+  const plans = (PCFG.plans || []).map(p => `<div class="prem-plan ${p.popular ? 'pop' : ''}">${p.popular ? '<span class="tag">En çok tercih edilen</span>' : ''}<b>${esc(p.name)}</b><b class="fiyat">${esc(p.price)}</b><small>${esc(p.note || '')}</small><button type="button" class="${p.popular ? 'main' : ''}" data-shopier="${esc(p.url)}" data-plan="${esc(p.name)}">Shopier ile Satın Al</button></div>`).join('');
+  const benefits = `<ul class="prem-list">
+    <li><b>“Neden uygun değilim?” analizi:</b> KPSS alt puanı, yaş sınırı, YDS, ehliyet, askerlik ve mülakat şartlarını otomatik çıkarma</li>
+    <li><b>Yan yana ilan karşılaştırma:</b> 3 ilanı tek tabloda kıyaslama</li>
+    <li><b>Anlık bildirim önceliği:</b> Branşına uygun yeni ilan düştüğünde ve son 24 saat kala hızlı uyarı</li>
+    <li><b>“Puanım yeter mi?” analizi:</b> Geçmiş atama taban puanlarıyla KPSS puanının anlık karşılaştırması</li>
+    <li><b>Direkt resmî PDF erişimi:</b> İlan ek ve kılavuz PDF bağlantılarına tek tıkla ulaşım</li>
+    <li><b>Sınırsız takip listesi:</b> Ücretsiz plandaki ${PCFG.maxFreeBookmarks || 3} ilan sınırını kaldır, tüm ilanlara not al</li>
+    <li><b>Reklamsız deneyim:</b> Tüm sayfalarda temiz ve hızlı kullanım</li>
+  </ul>
+  <div class="prem-free"><b>Ücretsiz planda kalanlar:</b> Tüm kamu ilanları, arama ve filtreler, ÖSYM duyuruları, resmî ilan linkleri, kadro listeleri ve ${PCFG.maxFreeBookmarks || 3} ilan takip hakkı.</div>`;
+  open(`<h2>Kadrola Premium</h2><small>İlanı herkes görür; Premium ile zaman kazanır, hiçbir ilanı kaçırmazsın.</small>${benefits}${emailBox}<div class="prem-plans">${plans}</div><small>Güvenli ödeme Shopier altyapısıyla alınır. Tek seferlik ödemedir, kartından otomatik çekim yapılmaz.</small>`, 'detail');
+  dlg.scrollTop = 0;
+}
+
 function toggle(id) {
   if (!me) { pending = id; return authModal(); }
   const b = {...me.bookmarks};
-  if (followed(id)) delete b[id]; else b[id] = '';
+  const limit = PCFG.maxFreeBookmarks || 3;
+  if (followed(id)) {
+    delete b[id];
+  } else {
+    if (premLocked('sinirsizTakip') && Object.keys(b).length >= limit) {
+      toast(`Ücretsiz planda en fazla ${limit} ilan takip edebilirsin.`);
+      return premiumModal();
+    }
+    b[id] = '';
+  }
   run(api.saveUser({bookmarks:b}));
 }
 
@@ -391,7 +611,15 @@ const rozet = a => { const k = kalan(a); return (yeni.has(a.id) ? '<span class="
 const takvim = (a, t) => { const f = d => d.toISOString().replace(/[-:]|\.\d{3}/g, ''); return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Son başvuru: ' + a.full)}&dates=${f(new Date(t - 36e5))}/${f(t)}&details=${encodeURIComponent(a.link)}`; };
 const BELGE = ['Mezuniyet belgesi', 'KPSS sonuç belgesi', 'Adli sicil kaydı', 'Askerlik durum belgesi (erkekler)', 'Fotoğraf', 'İlana özel sertifika ya da belge'];
 const canta = () => { try { return JSON.parse(localStorage.getItem('canta')) || {}; } catch { return {}; } };
-document.addEventListener('change', e => { const k = e.target.dataset.belge; if (!k) return; try { localStorage.setItem('canta', JSON.stringify({...canta(), [k]: e.target.checked})); } catch {} });
+document.addEventListener('change', e => {
+  const k = e.target.dataset.belge;
+  if (k) { try { localStorage.setItem('canta', JSON.stringify({...canta(), [k]: e.target.checked})); } catch {} return; }
+  const stId = e.target.dataset.bstatus;
+  if (stId && me) {
+    const next = {...(me.bookmarkStatus || {}), [stId]: e.target.value};
+    run(api.saveUser({bookmarkStatus: next}).then(() => toast('Durum güncellendi: ' + e.target.value)));
+  }
+});
 const SOZ = ['Bugün bir test bile yeter, yeter ki başla.', 'Her deneme seni kadroya bir adım yaklaştırır.', 'Mola vermek de planın bir parçası.', 'Yanlışların, neye çalışacağını söyler.', 'Küçük adımlar da yol aldırır.', 'Son günü bekleme, belgelerini bugün hazırla.', 'Dünkünden bir soru fazla çözmen yeter.'];
 function kado() {
   const n = feed.filter(a => { const s = sonGun(a); if (!s) return false; const k = zaman(s) - Date.now(); return k > 0 && k < 1728e5; }).length;
@@ -428,10 +656,12 @@ function ilanDetay(a) {
   const eski = data.filter(r => a.institution && r.institution && r.lastMinScore && (low(a.institution).includes(low(r.institution)) || low(r.institution).includes(low(a.institution))));
   const link = (u, t) => safe(u) ? `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
   open(`<small>${esc(baslik(a.institution))}</small><h2>${esc(baslik(a.title))}</h2><p><span class="tur">${esc(a.type)}</span> Tarih: ${esc(a.date.split('-').reverse().join('.'))}${n ? `, başlığa göre ${esc(n)} kişi` : ''}</p>${sonGun(a) ? `<p><b>Son başvuru: ${zaman(sonGun(a)).toLocaleString('tr-TR', {dateStyle:'long', timeStyle:'short'})}</b></p>` : ''}${b?.kpss ? `<p>KPSS: ${esc(b.kpss)}</p>` : ''}
-  <div class="row">${link(a.link, 'Resmî ilanı aç')}${me ? (pdfs[a.link] || []).map((u,i) => link(u, 'PDF '+(i+1))).join('') : ''}<button data-bm="${esc(a.id)}">${followed(a.id) ? 'Takipte ✓' : 'Takibe Al'}</button>${link('https://wa.me/?text=' + encodeURIComponent(baslik(a.full) + ' ' + a.link), 'WhatsApp’ta paylaş')}${sonGun(a) && zaman(sonGun(a)) > Date.now() ? link(takvim(a, zaman(sonGun(a))), 'Takvime ekle') : ''}<a href="mailto:${EPOSTA}?subject=${encodeURIComponent('Kadrola hata bildirimi')}&body=${encodeURIComponent(a.full + '\n' + a.link + '\n\nYanlış olan bilgi: ')}">Hata bildir</a></div>${rozet(a)}
-  ${!me ? '<p>Kadro tablolarını ve atama puanlarını görmek için üye olun.</p><button class="main" data-act="gateLogin">Giriş yap veya kayıt ol</button>' : `<h3>Kadrolar</h3>${alt + tablolar || '<p>Bu ilanın kadro tablosu henüz okunmadı. Resmî ilandan bakın.</p>'}${b ? '<small>Kaynak: Kariyer Kapısı resmî ilan verisi. Öğrenim düzeyi şart metninden otomatik çıkarılır, resmî ilandan doğrulayın.</small>' : ''}
-  <h3>Geçmiş atama puanı</h3>${b?.kpss === 'yok' ? '<p>Bu alımda KPSS puanı kullanılmıyor.</p>' : taban.length ? `<div class="tablo"><table><tr><th>Unvan</th><th>Düzey</th><th>Son yerleşenin puanı</th></tr>${taban.map(([u,l,p]) => `<tr><td>${u}</td><td>${DUZEY[l]}</td><td><b>${p}</b></td></tr>`).join('')}</table></div><small>ÖSYM KPSS-2026/1 merkezi yerleştirmesinde aynı unvan. Bu ilanın taban puanı değildir, fikir verir.</small>` : eski.length ? `<div class="tablo"><table><tr><th>Unvan</th><th>Dönem</th><th>En düşük puan</th><th>Kontenjan</th></tr>${eski.map(r => `<tr><td>${esc(r.title)}</td><td>${esc(r.period)}</td><td><b>${num(r.lastMinScore)}</b> ${band(r.lastMinScore)}</td><td>${num(r.quota)}</td></tr>`).join('')}</table></div>` : '<p>Bu bilgi ilanda yer almıyor ve elimizde bu kurum için kayıtlı bir puan yok. <a class="chip" href="https://www.osym.gov.tr" target="_blank" rel="noopener">ÖSYM sonuçlarına bak</a></p>'}
-  ${b && taban.length ? puanim(b, taban) : ''}<details><summary>Başvuru çantam</summary>${BELGE.map((t,i) => `<label class="isaret"><input type="checkbox" data-belge="${esc(a.id)}:${i}" ${canta()[a.id+':'+i] ? 'checked' : ''}> ${t}</label>`).join('')}<small>Genel listedir, istenen belgeleri resmî ilandan kontrol et.</small></details>
+  <div class="row">${link(a.link, 'Resmî ilanı aç')}${me && !premLocked('pdfLinks') ? (pdfs[a.link] || []).map((u,i) => link(u, 'PDF '+(i+1))).join('') : ''}<button data-bm="${esc(a.id)}">${followed(a.id) ? 'Takipte ✓' : 'Takibe Al'}</button>${link('https://wa.me/?text=' + encodeURIComponent(baslik(a.full) + ' ' + a.link), 'WhatsApp’ta paylaş')}${sonGun(a) && zaman(sonGun(a)) > Date.now() ? link(takvim(a, zaman(sonGun(a))), 'Takvime ekle') : ''}<a href="mailto:${EPOSTA}?subject=${encodeURIComponent('Kadrola hata bildirimi')}&body=${encodeURIComponent(a.full + '\n' + a.link + '\n\nYanlış olan bilgi: ')}">Hata bildir</a></div>${rozet(a)}
+  ${!me ? '<p>Kadro tablolarını ve atama puanlarını görmek için üye olun.</p><button class="main" data-act="gateLogin">Giriş yap veya kayıt ol</button>' : `<h3>Kadrolar</h3>${premLocked('kadroTablo') ? '<div class="prem-lock"><div><b>Kadro tabloları Premium’da</b><small>Tüm unvan, şehir ve şartları görmek için Premium’a geç.</small></div><button type="button" class="main" data-act="premium">Premium’a geç</button></div>' : `${alt + tablolar || '<p>Bu ilanın kadro tablosu henüz okunmadı. Resmî ilandan bakın.</p>'}${b ? '<small>Kaynak: Kariyer Kapısı resmî ilan verisi. Öğrenim düzeyi şart metninden otomatik çıkarılır, resmî ilandan doğrulayın.</small>' : ''}`}
+  ${premLocked('pdfLinks') && (pdfs[a.link] || []).length ? '<div class="prem-lock"><div><b>Resmî ilan PDF bağlantıları Premium’da</b><small>Doğrudan PDF linklerine tek tıkla ulaşmak için Premium’a geç.</small></div><button type="button" class="main" data-act="premium">Premium’a geç</button></div>' : ''}
+  <h3>Otomatik şart özeti</h3>${sartHtml(a)}
+  <h3>Geçmiş atama puanı</h3>${premLocked('puanKarsilastirma') ? '<div class="prem-lock"><div><b>Puan karşılaştırması Premium’da</b><small>KPSS taban puanlarını ve “Puanım yeter mi?” analizini aç.</small></div><button type="button" class="main" data-act="premium">Premium’a geç</button></div>' : `${b?.kpss === 'yok' ? '<p>Bu alımda KPSS puanı kullanılmıyor.</p>' : taban.length ? `<div class="tablo"><table><tr><th>Unvan</th><th>Düzey</th><th>Son yerleşenin puanı</th></tr>${taban.map(([u,l,p]) => `<tr><td>${u}</td><td>${DUZEY[l]}</td><td><b>${p}</b></td></tr>`).join('')}</table></div><small>ÖSYM KPSS-2026/1 merkezi yerleştirmesinde aynı unvan. Bu ilanın taban puanı değildir, fikir verir.</small>` : eski.length ? `<div class="tablo"><table><tr><th>Unvan</th><th>Dönem</th><th>En düşük puan</th><th>Kontenjan</th></tr>${eski.map(r => `<tr><td>${esc(r.title)}</td><td>${esc(r.period)}</td><td><b>${num(r.lastMinScore)}</b> ${band(r.lastMinScore)}</td><td>${num(r.quota)}</td></tr>`).join('')}</table></div>` : '<p>Bu bilgi ilanda yer almıyor ve elimizde bu kurum için kayıtlı bir puan yok. <a class="chip" href="https://www.osym.gov.tr" target="_blank" rel="noopener">ÖSYM sonuçlarına bak</a></p>'}${b && taban.length ? puanim(b, taban) : ''}`}
+  <details><summary>Başvuru çantam</summary>${BELGE.map((t,i) => `<label class="isaret"><input type="checkbox" data-belge="${esc(a.id)}:${i}" ${canta()[a.id+':'+i] ? 'checked' : ''}> ${t}</label>`).join('')}<small>Genel listedir, istenen belgeleri resmî ilandan kontrol et.</small></details>
   ${metinler[a.link] ? `<details><summary>İlan metni</summary><p>${esc(metinler[a.link].slice(0, 4000))}</p></details>` : ''}`}`, 'detail');
   dlg.scrollTop = 0;
 }
@@ -455,6 +685,16 @@ document.addEventListener('click', e => {
   if (d.bm) { if (me && t.closest('#dlg')) t.textContent = followed(d.bm) ? 'Takibe Al' : 'Takipte ✓'; toggle(d.bm); }
   else if (d.open) detail(a);
   else if (d.tab) { tab = d.tab; renderPanel(); }
+  else if (d.bmf !== undefined) { bmFilter = d.bmf; renderPanel(); }
+  else if (d.cmp) {
+    if (premLocked('karsilastir')) return premiumModal();
+    if (cmpIds.includes(d.cmp)) cmpIds = cmpIds.filter(x => x !== d.cmp);
+    else if (cmpIds.length >= 3) toast('En fazla 3 ilanı aynı anda karşılaştırabilirsin.');
+    else cmpIds.push(d.cmp);
+    render();
+  }
+  else if (d.act === 'openCmp') openCompareModal();
+  else if (d.act === 'clearCmp') { cmpIds = []; render(); }
   else if (d.note) run(api.saveUser({bookmarks:{...me.bookmarks, [d.note]:document.getElementById('n-'+d.note).value}})).then(() => toast('Not kaydedildi'));
   else if (d.edit) { const f = $('#adminF'); f.reset(); f.dataset.id = a.id; for (const el of f.elements) if (el.name) el.value = a[el.name] ?? ''; f.scrollIntoView(); }
   else if (d.arch) run(api.saveAd(a.id, {status:a.status === 'active' ? 'archived' : 'active', updatedAt:new Date().toISOString()}));
@@ -469,6 +709,17 @@ document.addEventListener('click', e => {
   else if (d.act === 'gateLogin') authModal();
   else if (d.act === 'gateGuest') { browsing = true; location.hash = 'home'; render(); }
   else if (d.act === 'google') run(api.google());
+  else if (d.act === 'premium') premiumModal();
+  else if (d.act === 'copyEmail') { navigator.clipboard?.writeText(me?.email || '').then(() => toast('E-posta kopyalandı')).catch(() => toast(me?.email || '')); }
+  else if (d.shopier) {
+    if (d.shopier.includes('URUN_LINKINIZ')) toast('Önce index.html içindeki PREMIUM_CONFIG alanına Shopier ürün linkini gir.');
+    else window.open(d.shopier, '_blank', 'noopener');
+  }
+  else if (d.act === 'loadUsers') loadAdminUsers();
+  else if (d.puid) {
+    const days = Number(d.pdays);
+    run(api.setUserPremium(d.puid, days).then(() => { toast(days > 0 ? `+${days} gün Premium tanımlandı` : 'Premium iptal edildi'); return loadAdminUsers(); }));
+  }
   else if (d.act === 'close') dlg.close();
   else if (d.act === 'export') { const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:'application/json'})); l.download = 'kpss-yedek.json'; l.click(); }
 });
@@ -481,7 +732,7 @@ document.addEventListener('submit', e => {
     for (const k of ['lastMinScore','quota','prevQuota']) v[k] = Number(v[k]);
     run(api.saveAd(f.dataset.id, {...v, updatedAt:new Date().toISOString()}).then(() => { f.reset(); toast('Kadro kaydedildi'); }));
   } else if (f.classList.contains('prof')) {
-    for (const k of ['score','branchRank']) v[k] = v[k] === '' ? null : Number(v[k]);
+    for (const k of ['score','branchRank','birthYear']) v[k] = v[k] === '' ? null : Number(v[k]);
     run(api.saveUser(v).then(() => { dlg.close(); toast('Profil kaydedildi'); }));
   }
 });
@@ -489,6 +740,7 @@ $('#adminF').addEventListener('reset', e => delete e.target.dataset.id);
 document.addEventListener('input', e => {
   if (e.target.closest('.filters') || e.target.id === 'q') renderList();
   if (e.target.id === 'active') { onlyActive = e.target.checked; renderPanel(); }
+  if (e.target.id === 'userSearch') renderAdminUsers();
 });
 addEventListener('hashchange', route);
 const TUR = {S:'Sözleşmeli Personel İlanları', I:'Sürekli İşçi', W:'İşçi İlanları', E:'Askeri Personel İlanları', A:'A Grubu Memur (Kariyer Meslek)', B:'B Grubu Memur', Y:'Yurt Dışı Eğitim İlanları'};
