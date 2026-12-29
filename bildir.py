@@ -1,7 +1,7 @@
 # Yeni ilanları Telegram kanalına gönderir (GitHub Actions içinde çalışır).
 import json, os, time, urllib.request, urllib.parse
 
-SITE = "https://crusherwq.github.io/kadrola/"
+SITE = "https://kadrola.site/"
 token, kanal = os.environ.get("TG_TOKEN"), os.environ.get("TG_KANAL")
 if not (token and kanal):
     raise SystemExit(0)

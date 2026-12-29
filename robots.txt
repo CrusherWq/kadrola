@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://kadrola.site/sitemap.xml

@@ -1,7 +1,7 @@
 name: Ilanlari guncelle ve yayinla
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/15 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -24,8 +24,8 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_KANAL: ${{ secrets.TG_KANAL }}
-      - run: mkdir _site && cp index.html ilanlar.json _site/
-      - run: for f in pdf.json icerik.json kadro.json; do if [ -f $f ]; then cp $f _site/; fi; done
+      - run: mkdir _site && cp index.html ilanlar.json manifest.webmanifest robots.txt sitemap.xml icon-192.png icon-512.png _site/
+      - run: for f in pdf.json icerik.json kadro.json duyuru.json ads.txt; do if [ -f $f ]; then cp $f _site/; fi; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
