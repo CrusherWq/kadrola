@@ -1,3 +1,8 @@
+try:  # Windows: sertifikayı tarayıcı gibi işletim sistemi doğrular
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
 import json, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
