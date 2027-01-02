@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<script>
+// ▼▼ Firebase ayarlarınızı buraya yapıştırın. Boş kalırsa DEMO modu çalışır. ▼▼
+window.adsenseId = "ca-pub-4876302338039836";
+window.firebaseConfig = {
+  apiKey: "AIzaSyCQD-U8hvBf_1YMWRvY6PpIUjX3lXM_MdA",
+  authDomain: "kadrola-346c3.firebaseapp.com",
+  projectId: "kadrola-346c3",
+  storageBucket: "kadrola-346c3.firebasestorage.app",
+  messagingSenderId: "1033641011587",
+  appId: "1:1033641011587:web:a3c34153f1e4f4990a2eb6"
+};
+// ▼▼ Shopier Premium Ayarları ▼▼
+window.PREMIUM_CONFIG = {
+  plans: [
+    { id: "1_aylik", name: "Kadrola Premium", days: 30, price: "1 Aylık", note: "Tek seferlik ödeme", url: "https://www.shopier.com/kadrola/54837584", popular: true }
+  ],
+  maxFreeBookmarks: 3,
+  features: {
+    puanKarsilastirma: true,
+    sartAnaliz: true,
+    karsilastir: true,
+    uygunlukYuzde: true,
+    akilliFiltre: true,
+    csvExport: true,
+    tuzakSart: true,
+    rekabet: true,
+    top3: true,
+    icsExport: true,
+    pdfLinks: true,
+    kadroTablo: false,
+    reklamsiz: true,
+    sinirsizTakip: true,
+    anlikBildirim: true
+  }
+};
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f56d8">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://kadrola.site/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kadrola.site/">
+<meta property="og:title" content="Kadrola: kamu personel alımı ilanları, ÖSYM duyuruları ve KPSS">
+<meta property="og:description" content="Güncel kamu personel alımı ilanları, ÖSYM duyuruları, son başvuru geri sayımı ve mezuniyetine uygun kadrolar Kadrola’da.">
+<meta property="og:image" content="https://kadrola.site/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kadrola","url":"https://kadrola.site/","inLanguage":"tr"}</script>
+<title>Kadrola: kamu personel alımı ilanları, ÖSYM duyuruları ve KPSS</title>
+<meta name="description" content="Güncel kamu personel alımı ilanları, ÖSYM duyuruları, son başvuru geri sayımı ve mezuniyetine uygun kadrolar Kadrola’da.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4876302338039836" crossorigin="anonymous"></script>
+<style>
+:root{color-scheme:light;--line:#d6e4fa;--ink:#0b1d4a;--mute:#53648c;--acc:#1f56d8;--up:#0b7f5e;--down:#c93a55;--grad:linear-gradient(135deg,#102a83,#1f56d8 60%,#1596c4)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f4f8ff;color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',Manrope,sans-serif;line-height:1.2;margin:0}h1{font-size:clamp(30px,6vw,44px);margin:12px 0 6px}h3{font-size:17px}
+small{color:var(--mute);display:block}a{color:inherit;text-decoration:none}
+header,main,footer{max-width:920px;margin:auto;padding:14px 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:26px;font-weight:800;color:#102a83}.logo span{color:#1596c4}
+nav{display:flex;gap:4px}nav a{padding:7px 14px;border-radius:99px;font-weight:600;color:var(--mute)}nav a.on{background:#102a83;color:#fff}
+button,input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;min-height:42px;max-width:100%}
+button{cursor:pointer}.main{background:var(--grad);border:0;color:#fff;font-weight:800}
+:focus-visible{outline:3px solid #1596c4;outline-offset:2px}
+.hero{background:radial-gradient(circle,transparent 17px,#ffffff1c 18px,transparent 20px) 0 0/40px 40px,var(--grad);color:#fff;border-radius:28px;padding:26px 22px}.hero small{color:#cfe6ff}
+.hero input{width:100%;margin-top:18px;min-height:52px;border:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 8px}.chips button{white-space:nowrap;border-radius:99px;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px}.filters>*{flex:1;min-width:150px}
+.fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.grid{display:grid;gap:14px;margin:14px 0;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+.card,.bilet{background:#fff;border-radius:20px;box-shadow:0 10px 26px #102a8317}.card{padding:16px;display:flex;flex-direction:column;gap:10px}
+.bilet{display:grid;grid-template-columns:86px 1fr;overflow:hidden}
+.kocan{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#102a83;color:#fff;border-right:3px dashed #fff;padding:12px 4px;text-align:center}
+.bilet:nth-child(3n+2) .kocan{background:#1f56d8}.bilet:nth-child(3n) .kocan{background:#0e7fa8}
+.kocan b{font:800 36px/1 'Bricolage Grotesque',sans-serif}.kocan small{color:#d5ecff}.kocan em{font-style:normal;font-size:12px;font-weight:800;background:#fff;color:#102a83;border-radius:99px;padding:2px 8px;margin-top:10px}
+.body{display:flex;flex-direction:column;gap:8px;padding:14px 16px;min-width:0;overflow-wrap:anywhere}
+.tur{align-self:start;font-size:12px;background:#e8f1ff;color:#1f56d8;border-radius:99px;padding:2px 10px}
+.old{opacity:.65}.nums{display:flex;gap:20px;align-items:flex-end}.nums b{font-size:26px;color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}.up{color:var(--up)}.down{color:var(--down)}.chip{color:var(--acc);font-weight:800}
+.ad{position:relative;border:1px dashed #bdd2f7;border-radius:16px;color:var(--mute);text-align:center;padding:10px;margin-top:12px}.card.ad{margin:0;box-shadow:none;justify-content:center}
+.preview .ad{outline:2px dashed var(--acc)}.preview .ad::after{content:attr(data-size);display:block;color:var(--acc);font-size:12px}
+dialog{background:#fff;color:var(--ink);border:0;border-radius:24px;width:min(420px,94vw);max-height:88vh;padding:22px;box-shadow:0 20px 60px #0b1d4a40}
+dialog::backdrop{background:#0b1d4a80}dialog form,.prof{display:grid;gap:10px;margin:12px 0}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}label{display:grid;gap:3px;color:var(--mute);font-size:13px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:9}#toast:empty{display:none}
+.ozet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.ozet b{font-size:19px;color:var(--acc);overflow-wrap:anywhere}
+@media(max-width:640px){body{padding-bottom:80px}nav{position:fixed;inset:auto 0 0;background:#fff;box-shadow:0 -4px 20px #102a8314;justify-content:space-around;padding:10px 10px calc(10px + env(safe-area-inset-bottom));z-index:5}}
+.bilet{cursor:pointer}dialog.genis{width:min(760px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 0 0 auto;border-radius:24px 0 0 24px}
+.tablo{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px}.tablo td,.tablo th{font-size:13px;vertical-align:top;min-width:90px}.tablo th{background:#e8f1ff}
+#dlgBody .card{margin:8px 0;border:1px solid var(--line);box-shadow:none}#dlg>button{position:sticky;bottom:0;margin-top:12px}
+@media(max-width:640px){dialog.genis{border-radius:0}}
+.sure{align-self:flex-start;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:#e8f0ff;color:#1f56d8}.sure.acil{background:#ffe9e1;color:#b33d22}
+.row a{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:#fff}.isaret{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}.isaret input{min-height:0}
+.yasal{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}.yasal a,.yasal button{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:13px;min-height:34px;padding:4px 8px;cursor:pointer}
+.sure.yeni{background:#1f56d8;color:#fff}
+body:not(.preview) .ad{display:none}
+#ipucu,#cerez{position:fixed;left:12px;right:12px;bottom:84px;max-width:360px;margin-left:auto;z-index:8;display:grid;gap:8px;background:#fff;border:2px solid var(--acc);border-radius:18px;padding:12px 16px;box-shadow:0 12px 32px #102a8333}
+.seo-info{margin:24px 0 8px;display:grid;gap:12px}
+.seo-info h2{font-size:20px;color:#102a83}
+.seo-info p{margin:0;color:var(--mute);font-size:14px;line-height:1.65}
+.seo-info details{border-top:1px solid var(--line);padding:10px 0}
+.seo-info summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.prem-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+.prem-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#102a83,#1f56d8);color:#fff;border-radius:20px;padding:16px 18px;margin:12px 0;box-shadow:0 10px 26px #102a8326}
+.prem-cta small{color:#d5ecff}.prem-cta button{background:#fff;color:#102a83;border:0;font-weight:800}
+.prem-lock{background:#eef4ff;border:1.5px dashed #93b4f5;border-radius:16px;padding:14px 16px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.prem-lock small{color:#3b4f78}
+.prem-plans{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0}
+.prem-plan{border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fff;position:relative}
+.prem-plan.pop{border-color:var(--acc);background:#f4f8ff;box-shadow:0 8px 22px #1f56d81f}
+.prem-plan .tag{align-self:start;font-size:11px;font-weight:800;background:#1f56d8;color:#fff;border-radius:99px;padding:2px 8px}
+.prem-plan b.fiyat{font-size:24px;color:var(--acc);font-family:'Bricolage Grotesque',Manrope,sans-serif}
+.prem-copy{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#f4f8ff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.prem-copy code{font-weight:800;color:#102a83;word-break:break-all;flex:1;min-width:140px}
+.prem-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px;font-size:14px}
+.prem-list li{display:flex;gap:8px;align-items:flex-start}
+.prem-list li::before{content:"✓";color:var(--up);font-weight:800;flex:none}
+.prem-free{font-size:13px;color:var(--mute);background:#f4f8ff;border-radius:12px;padding:8px 12px;margin:8px 0}
+.user-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
+.user-row:last-child{border-bottom:0}
+body.is-prem .ad{display:none!important}
+.hdr-actions{display:flex;gap:6px;align-items:center}
+.prem-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:0;font-weight:800;white-space:nowrap;padding:8px 12px;font-size:13px;min-height:40px}
+.sart-grid{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:8px 0}
+.sart-item{border-radius:12px;padding:8px 10px;font-size:13px;display:flex;gap:6px;align-items:flex-start;border:1px solid var(--line);background:#f8fbff}
+.sart-item.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.sart-item.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.sart-item.bad{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.status-sel{min-height:36px;padding:4px 10px;font-size:13px;border-radius:10px;font-weight:600}
+.alert-bar{background:#fff1ed;border:1.5px solid #f59e85;color:#9a2f15;border-radius:16px;padding:10px 14px;margin:10px 0;font-size:14px}
+#cmpBar{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:7;background:#102a83;color:#fff;border-radius:99px;padding:8px 12px;display:flex;gap:8px;align-items:center;box-shadow:0 12px 30px #0b1d4a4d;white-space:nowrap}
+#cmpBar button{min-height:34px;padding:4px 12px;font-size:13px;border-radius:99px;border:0}
+#cmpBar button.go{background:#f59e0b;color:#fff;font-weight:800}
+#cmpBar button.clr{background:#ffffff24;color:#fff}
+@media(max-width:640px){.hdr-actions{gap:4px}#authBtn{padding:8px 10px;font-size:13px;min-height:40px}.prem-btn{padding:8px 10px;font-size:12px}}
+.nabiz{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin:12px 0}
+.nabiz-k{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:0 6px 18px #102a830d}
+.nabiz-k b{font-size:24px;color:var(--acc);font-family:'Bricolage Grotesque',Manrope,sans-serif;line-height:1.1}
+.nabiz-k.acil b{color:#c93a55}.nabiz-k.big{cursor:pointer;border-color:#93b4f5;background:#f4f8ff}
+.nabiz-k.big b{font-size:14px;font-family:Manrope,sans-serif;color:var(--ink);line-height:1.3}
+#miniKado{position:fixed;right:14px;bottom:84px;z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#kadoBubble{width:min(330px,92vw);max-height:70vh;background:#fff;border:2px solid var(--acc);border-radius:20px 20px 4px 20px;padding:12px;box-shadow:0 14px 36px #102a8336;font-size:13px;display:flex;flex-direction:column;gap:8px}
+#kadoChat{overflow-y:auto;max-height:240px;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.km{padding:8px 10px;border-radius:14px;line-height:1.38;max-width:90%;word-wrap:break-word}
+.km.bot{background:#eef4ff;color:#0b1d4a;align-self:flex-start;border-bottom-left-radius:4px}
+.km.usr{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.kado-chips{display:flex;gap:4px;flex-wrap:wrap}
+.kado-chips button{min-height:28px;padding:3px 8px;font-size:11px;border-radius:99px;background:#f4f8ff;border:1px solid var(--line)}
+.kado-inp{display:flex;gap:4px;align-items:center}
+.kado-inp input{flex:1;min-width:0;min-height:36px;padding:6px 10px;font-size:13px;border-radius:12px}
+.kado-inp button{min-height:36px;padding:0 10px;border-radius:12px;font-size:14px}
+#kadoBubble .row{margin-top:0;gap:6px}
+#kadoBubble button{min-height:32px;padding:4px 10px;font-size:12px;border-radius:10px}
+#kadoFab{width:54px;height:54px;padding:0;border-radius:99px;border:2px solid #fff;background:linear-gradient(135deg,#dcebff,#b8d6ff);box-shadow:0 8px 22px #102a8338;display:grid;place-items:center;overflow:hidden;position:relative}
+#kadoFab svg{width:46px;height:46px}
+#kadoStreak{position:absolute;top:-2px;left:-2px;background:#f59e0b;color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:1px 6px;border:1.5px solid #fff}
+@media(min-width:641px){#miniKado{bottom:20px;right:20px}}
+.theme-btn{padding:8px 10px;min-height:40px;font-size:15px;border-radius:14px;line-height:1}
+.saved-filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.sf-chip{display:inline-flex;align-items:center;gap:4px;background:#e8f1ff;color:#102a83;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600}
+.sf-chip button{border:0;background:none;min-height:0;padding:0 2px;font-weight:800;color:#102a83}
+.sf-save{min-height:34px;padding:4px 12px;font-size:13px;border-radius:99px;border-style:dashed;color:var(--acc);font-weight:600}
+body.dark{color-scheme:dark;background:#0b132b;color:#e8eefc;--line:#26355d;--ink:#e8eefc;--mute:#a0b2d8}
+body.dark .card,body.dark .bilet,body.dark .nabiz-k,body.dark dialog,body.dark input,body.dark select,body.dark textarea,body.dark button:not(.main):not(.prem-btn):not(.go):not(.clr),body.dark #kadoBubble,body.dark #ipucu,body.dark #cerez{background:#152042;color:#e8eefc;border-color:#26355d}
+body.dark .logo,body.dark .seo-info h2{color:#e8eefc}
+body.dark .tur,body.dark .sf-chip{background:#1e2f63;color:#cfe0ff}
+body.dark .sf-chip button{color:#cfe0ff}
+body.dark .prem-lock,body.dark .prem-free,body.dark .prem-copy{background:#18264f;border-color:#2f447a}
+body.dark .prem-plan{background:#152042;border-color:#26355d}
+body.dark .prem-plan.pop{background:#1c2d5c}
+body.dark .tablo th{background:#1d2e5c}
+body.dark .sart-item{background:#18264f;border-color:#2a3c6d;color:#e8eefc}
+body.dark .sart-item.ok{background:#0d3328;border-color:#157a5c;color:#a7f3d0}
+body.dark .sart-item.warn{background:#3a2b0d;border-color:#9a6b12;color:#fde68a}
+body.dark .sart-item.bad{background:#3d161b;border-color:#9f2a38;color:#fecaca}
+body.dark nav{background:#152042}
+body.dark .row a{background:#152042;border-color:#26355d}
+body.dark .alert-bar{background:#3a1b16;border-color:#9a3c24;color:#ffd4c8}
+body.dark .km.bot{background:#1d2e5c;color:#e8eefc}
+body.dark .kado-chips button{background:#1d2e5c;border-color:#2f447a;color:#e8eefc}
+.prem-spot{background:linear-gradient(135deg,#0f2263,#1f56d8 62%,#0e7fa8);color:#fff;border-radius:22px;padding:18px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 12px 28px #102a832e;border:1.5px solid #f59e0b66}
+.prem-spot small{color:#dbeafe;margin-top:3px}
+.prem-spot-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.prem-spot-tags span{font-size:12px;font-weight:700;background:#ffffff1f;border:1px solid #ffffff30;border-radius:99px;padding:3px 9px}
+.prem-spot .prem-btn{font-size:14px;padding:10px 16px;min-height:44px;box-shadow:0 6px 16px #f59e0b40}
+.match-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;align-self:flex-start}
+.match-pill.hi{background:#ecfdf5;color:#065f46}
+.match-pill.mid{background:#fffbeb;color:#92400e}
+.match-pill.lo{background:#fef2f2;color:#991b1b}
+.match-pill.lock{background:#eef4ff;color:#1f56d8;border:1px dashed #93b4f5;cursor:pointer}
+.smart-flt{background:#fff;border:1.5px solid #f59e0b;color:#92400e;font-weight:800;min-height:42px;border-radius:14px;white-space:nowrap}
+.smart-flt.on{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-color:transparent}
+body.dark .match-pill.hi{background:#0d3328;color:#a7f3d0}
+body.dark .match-pill.mid{background:#3a2b0d;color:#fde68a}
+body.dark .match-pill.lo{background:#3d161b;color:#fecaca}
+body.dark .match-pill.lock{background:#1d2e5c;color:#93c5fd;border-color:#3b5ba5}
+body.dark .smart-flt:not(.on){background:#152042;color:#fcd34d;border-color:#d97706}
+.tuzak-box{background:#fff1f2;border:1.5px solid #fda4af;border-radius:16px;padding:12px 14px;margin:10px 0}
+.tuzak-box b{color:#9f1239}
+.tuzak-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tuzak-tag{font-size:12px;font-weight:700;background:#ffe4e6;color:#9f1239;border-radius:99px;padding:3px 9px}
+.rek-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;align-self:flex-start}
+.rek-pill.low{background:#ecfdf5;color:#065f46}
+.rek-pill.mid{background:#fffbeb;color:#92400e}
+.rek-pill.hi{background:#fef2f2;color:#991b1b}
+.top3-wrap{background:#fff;border:1.5px solid #f59e0b80;border-radius:20px;padding:14px 16px;margin:12px 0;box-shadow:0 8px 22px #f59e0b14}
+.top3-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:8px}
+.top3-item{background:#f8fbff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;display:grid;gap:4px}
+.top3-item b{font-size:14px;color:var(--ink)}
+.tl-wrap{border-left:3px solid var(--acc);margin:10px 0 14px 8px;padding-left:14px;display:grid;gap:8px}
+.tl-item{position:relative;background:#f8fbff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+.tl-item::before{content:"";position:absolute;left:-21px;top:14px;width:10px;height:10px;border-radius:99px;background:var(--acc);border:2px solid #fff}
+.tl-item.same{border-color:#f59e0b;background:#fffbeb}
+body.dark .tuzak-box{background:#3d161b;border-color:#9f2a38}
+body.dark .tuzak-box b,body.dark .tuzak-tag{color:#fecdd3}
+body.dark .tuzak-tag{background:#5f1f29}
+body.dark .top3-wrap,body.dark .top3-item,body.dark .tl-item{background:#152042;border-color:#26355d}
+body.dark .tl-item.same{background:#3a2b0d;border-color:#d97706}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Kadro<span>la</span></div>
+  <nav><a href="#home">Keşfet</a><a href="#duyurular">Duyurular</a><a href="#panel">Sana Özel</a><a href="#admin" id="adminLink" hidden>Yönetim</a></nav>
+  <div class="hdr-actions"><button type="button" id="themeBtn" class="theme-btn" data-act="toggleTheme" aria-label="Tema değiştir">🌙</button><button type="button" id="premHdrBtn" class="prem-btn" data-act="premium">★ Premium Al</button><button id="authBtn" data-act="auth">Giriş yap</button></div>
+</header>
+<main>
+<small id="demo" hidden>Demo modu: hesabın yalnızca bu cihazda saklanır.</small>
+
+<section id="home">
+<div class="hero">
+  <h1><span id="say">Güncel</span> kamu ilanı seni bekliyor</h1>
+  <small id="iInfo">Kariyer Kapısı ve ÖSYM duyuruları tek yerde</small>
+  <input id="q" type="search" placeholder="Kurum, unvan ya da bölüm ara" aria-label="Ara">
+</div>
+<div class="nabiz" id="nabiz"></div>
+<div id="premSpot" hidden></div>
+<div id="top3Box" hidden></div>
+<a class="card" id="son" target="_blank" rel="noopener" style="margin-top:10px"></a>
+<div class="chips" id="duzey"></div>
+<div class="chips" id="chips"></div>
+<div class="filters">
+  <select id="fType" aria-label="İlan türü"></select>
+  <select id="fLevel" aria-label="Mezuniyet"></select>
+  <select id="fBranch" aria-label="Branş"></select>
+  <select id="fCity" aria-label="Şehir"></select>
+  <select id="fInst" aria-label="Kurum"></select>
+  <select id="fSort" aria-label="Sıralama">
+    <option value="">Sıralama: Varsayılan</option>
+    <option value="deadline">Son günü en yakın</option>
+    <option value="quota">En yüksek kontenjan</option>
+    <option value="newest">En yeni eklenen</option>
+  </select>
+</div>
+<div class="saved-filters" id="savedFilters"></div>
+<div class="ad" data-size="Yatay banner">Reklam</div>
+<div class="grid" id="list"></div>
+
+<section class="seo-info card" aria-label="Kadrola Hakkında Bilgi">
+  <h2>Kadrola Nedir? Kamu ve KPSS İlanlarını Tek Yerden Takip Edin</h2>
+  <p>Kadrola; bakanlıklar, üniversiteler, belediyeler ve kamu kurumları tarafından yayımlanan <strong>sözleşmeli personel (4/B), sürekli işçi, A ve B grubu memur alımı</strong> ile <strong>ÖSYM KPSS duyurularını</strong> tek bir ekranda derleyen bağımsız bir bilgi platformudur. Adaylar ilanları mezuniyet düzeyine (ortaöğretim, ön lisans, lisans), alanına ve şehrine göre saniyeler içinde filtreleyebilir.</p>
+  <h2>Başvuru Sürecinde Dikkat Edilmesi Gerekenler</h2>
+  <p>Kamu personel alımı ilanlarında son başvuru tarihleri ve özel nitelik şartları (KPSS puan türü, yaş sınırı, YDS, ehliyet veya ikamet şartı) kurumdan kuruma değişiklik gösterir. Kadrola, ilan özetlerini anlaşılır şekilde sunarak adayların zaman kazanmasına yardımcı olur. Başvuru öncesinde her zaman ilgili kurumun resmî kılavuzunun ve Kariyer Kapısı ekranının incelenmesi gerekir.</p>
+  <h3>Sıkça Sorulan Sorular</h3>
+  <details>
+    <summary>Kadrola resmî bir kamu kurumu mudur?</summary>
+    <p>Hayır. Kadrola, ÖSYM veya herhangi bir bakanlığa bağlı değildir. İlan bilgileri kamuya açık resmî kaynaklardan derlenir ve adayların kolay takip edebilmesi için sunulur.</p>
+  </details>
+  <details>
+    <summary>İlanlara nasıl başvurulur?</summary>
+    <p>Kadrola üzerinden doğrudan başvuru alınmaz. İlan kartlarının içindeki “Resmî ilanı aç” bağlantısını kullanarak Kariyer Kapısı veya ilgili kurumun resmî başvuru sayfasına yönlendirilirsiniz.</p>
+  </details>
+  <details>
+    <summary>Üye olmadan ilanları görebilir miyim?</summary>
+    <p>Evet. Tüm güncel kamu ilanlarını ve ÖSYM duyurularını üye olmadan inceleyebilir, arama ve filtreleme yapabilirsiniz. Üyelik yalnızca takip listesi oluşturmak ve profilinize uygun kadroları görmek için gereklidir.</p>
+  </details>
+</section>
+</section>
+
+<section id="duyurular" hidden><h1>ÖSYM duyuruları</h1><small id="dInfo"></small><div class="grid" id="dList"></div></section>
+<section id="panel" hidden></section>
+
+<section id="admin" hidden>
+<h1>Yönetim paneli</h1>
+<form id="adminF" class="card">
+<div class="fields">
+<input name="institution" placeholder="Kurum" required><input name="city" placeholder="Şehir" required>
+<select name="educationLevel"><option>Ortaöğretim</option><option>Ön Lisans</option><option>Lisans</option></select>
+<input name="branch" placeholder="Branş" required><input name="title" placeholder="Unvan" required>
+<input name="lastMinScore" type="number" step="0.001" min="0" max="100" placeholder="Son taban puan" required>
+<input name="quota" type="number" min="0" placeholder="Kontenjan" required><input name="prevQuota" type="number" min="0" placeholder="Önceki kontenjan" required>
+<input name="period" placeholder="Dönem, ör. 2026/2" required>
+<select name="status"><option value="active">Aktif</option><option value="archived">Arşiv</option></select>
+</div>
+<textarea name="notes" placeholder="Dönem notu"></textarea>
+<div class="row"><button class="main">Kadroyu kaydet</button><button type="reset">Formu temizle</button><button type="button" data-act="export">JSON Dışa Aktar</button></div>
+</form>
+<div class="card" style="margin-top:16px">
+<h3>Üyelikler (Shopier Manuel Onay)</h3>
+<small>Ödeme geldiğinde kullanıcı e-postasını aratıp tek tıkla süre ekleyebilirsin.</small>
+<div class="row" style="margin-top:6px"><input id="userSearch" type="search" placeholder="E-posta veya ad ara..." style="flex:1;min-width:200px"><button type="button" data-act="loadUsers">Listeyi yenile</button></div>
+<div id="adminUsers"><small>Kullanıcı listesini yüklemek için “Listeyi yenile”ye tıkla.</small></div>
+</div>
+<div class="grid" id="adminList"></div>
+</section>
+</main>
+<div id="ipucu" hidden><b>Kado’dan ipucu</b><span id="ipucuMetin"></span><div class="row"><button class="main" data-act="ekle" id="ipucuEkle">Ekle</button><button data-act="sonra">Sonra</button></div></div>
+<div id="cerez" hidden><span>Reklam göstermek için çerez kullanmamıza izin verir misin?</span><div class="row"><button class="main" data-act="cevet">İzin ver</button><button data-act="chayir">Reddet</button></div></div>
+<footer>
+  <small>Kadrola, kamu personel alımı ilanlarını ve ÖSYM duyurularını tek yerde toplayan bağımsız bir sitedir.</small>
+  <small>Bu site ÖSYM veya herhangi bir kamu kurumuna bağlı değildir. Bant göstergeleri bilgilendirme amaçlıdır, atama garantisi vermez. Resmî kılavuzları esas alın.</small>
+  <div class="yasal">
+    <a href="/hakkimizda.html" data-sayfa="hakkinda">Hakkında ve İletişim</a>
+    <a href="/gizlilik.html" data-sayfa="gizlilik">Gizlilik Politikası ve KVKK</a>
+    <a href="/kosullar.html" data-sayfa="kosullar">Kullanım Koşulları</a>
+  </div>
+</footer>
+<dialog id="dlg"><div id="dlgBody"></div><button data-act="close">Kapat</button></dialog>
+<div id="cmpBar" hidden></div>
+<div id="miniKado" hidden>
+  <div id="kadoBubble" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+      <b style="color:var(--acc)" id="kadoTitle">Kado AI</b>
+      <div style="display:flex;gap:4px;align-items:center">
+        <button type="button" id="kadoVoiceBtn" data-act="kadoVoice" title="Sesli yanıt aç/kapat" style="border:0;background:none;padding:0 4px;min-height:24px;font-size:15px">🔇</button>
+        <button type="button" data-act="kadoClose" aria-label="Kapat" style="border:0;background:none;padding:0 4px;min-height:24px;font-size:18px">×</button>
+      </div>
+    </div>
+    <div id="kadoChat"></div>
+    <div class="kado-chips" id="kadoChips">
+      <button type="button" data-kask="Bana uygun ilan var mı?">Bana uygun ilan?</button>
+      <button type="button" data-kask="En yakın son gün hangisi?">Son günler</button>
+      <button type="button" data-kask="KPSS puanım yeter mi?">Puanım yeter mi?</button>
+    </div>
+    <form id="kadoForm" class="kado-inp">
+      <input id="kadoInput" placeholder="Kado’ya bir şey sor..." autocomplete="off">
+      <button type="button" data-act="kadoMic" title="Sesle sor" aria-label="Sesle sor">🎤</button>
+      <button class="main" aria-label="Gönder">➤</button>
+    </form>
+  </div>
+  <button type="button" id="kadoFab" data-act="kadoToggle" aria-label="Kado Asistan"><span id="kadoStreak" hidden></span><svg viewBox="40 20 120 120" aria-hidden="true"><circle cx="62" cy="40" r="18" fill="#c98a5a"/><circle cx="138" cy="40" r="18" fill="#c98a5a"/><circle cx="62" cy="40" r="9" fill="#f4b6a6"/><circle cx="138" cy="40" r="9" fill="#f4b6a6"/><ellipse cx="100" cy="82" rx="50" ry="44" fill="#c98a5a"/><ellipse cx="100" cy="100" rx="25" ry="19" fill="#f6dcba"/><ellipse cx="81" cy="76" rx="6" ry="7" fill="#2b1b12"/><ellipse cx="119" cy="76" rx="6" ry="7" fill="#2b1b12"/><circle cx="83" cy="73" r="2.2" fill="#fff"/><circle cx="121" cy="73" r="2.2" fill="#fff"/><ellipse cx="100" cy="91" rx="9" ry="6" fill="#3a251a"/><path d="M100 97v6M89 103q11 10 22 0" fill="none" stroke="#3a251a" stroke-width="3.5" stroke-linecap="round"/></svg></button>
+</div>
+<div id="toast" role="status"></div>
+
+<script type="module">
+const cfg = window.firebaseConfig, DEMO = !cfg.apiKey || !cfg.projectId;
+const $ = s => document.querySelector(s);
+const LEVELS = ['Ortaöğretim','Ön Lisans','Lisans'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const low = s => String(s ?? '').trim().toLocaleLowerCase('tr');
+const num = n => Number(n).toLocaleString('tr-TR', {maximumFractionDigits:3});
+const blank = (email, name) => ({displayName:name||'', email, educationLevel:'', branch:'', score:null, branchRank:null, birthYear:null, role:'user', bookmarks:{}, bookmarkStatus:{}, isPremium:false, premiumUntil:null, premiumPlan:'', createdAt:new Date().toISOString()});
+const PCFG = window.PREMIUM_CONFIG || {plans:[], features:{}};
+const isPrem = u => !!u && (u.role === 'admin' || (u.isPremium && u.premiumUntil && new Date(u.premiumUntil).getTime() > Date.now()));
+const premLocked = key => !!PCFG.features?.[key] && !isPrem(me);
+const premDate = u => u?.premiumUntil ? new Date(u.premiumUntil).toLocaleDateString('tr-TR', {dateStyle:'medium'}) : '';
+const premDaysLeft = u => u?.premiumUntil ? Math.max(0, Math.ceil((new Date(u.premiumUntil).getTime() - Date.now()) / 864e5)) : 0;
+
+const SEED = [];
+function demoApi(onUser, onData) {
+  let db; try { db = JSON.parse(localStorage.getItem('kpss')); } catch {}
+  db ||= {assignments:SEED, session:null, users:{admin:{...blank('admin@demo.com','Yönetici'), role:'admin', educationLevel:'Ön Lisans', branch:'Büro Yönetimi', score:84}}};
+  const emit = () => {
+    try { localStorage.setItem('kpss', JSON.stringify(db)); } catch {}
+    onData(structuredClone(db.assignments));
+    onUser(db.session ? {uid:db.session, ...structuredClone(db.users[db.session])} : null);
+  };
+  const find = email => Object.keys(db.users).find(k => db.users[k].email === email.trim().toLowerCase());
+  const create = (email, name) => { const id = 'u'+Date.now(); db.users[id] = blank(email.trim().toLowerCase(), name); return id; };
+  return {
+    start: emit,
+    async login(e) { const id = find(e); if (!id) throw Error('Hesap bulunamadı. Önce kayıt olun.'); db.session = id; emit(); },
+    async register(e, p, n) { if (find(e)) throw Error('Bu e-posta zaten kayıtlı.'); db.session = create(e, n); emit(); },
+    async google() { throw Error('Gerçek Google girişi için Firebase ayarlarının girilmesi gerekiyor.'); },
+    async logout() { db.session = null; emit(); },
+    async removeMe() { delete db.users[db.session]; db.session = null; emit(); },
+    async saveUser(p) { Object.assign(db.users[db.session], p); emit(); },
+    async saveAd(id, d) { if (id) Object.assign(db.assignments.find(a => a.id === id), d); else db.assignments.push({id:'a'+Date.now(), ...d}); emit(); },
+    async delAd(id) { db.assignments = db.assignments.filter(a => a.id !== id); emit(); },
+    async listUsers() { return Object.entries(db.users).map(([id, u]) => ({uid:id, ...structuredClone(u)})); },
+    async setUserPremium(targetUid, days) {
+      const u = db.users[targetUid]; if (!u) return;
+      if (days <= 0) { u.isPremium = false; u.premiumUntil = null; u.premiumPlan = ''; }
+      else {
+        const cur = u.premiumUntil ? new Date(u.premiumUntil).getTime() : 0;
+        const base = cur > Date.now() ? cur : Date.now();
+        u.isPremium = true; u.premiumUntil = new Date(base + days * 864e5).toISOString();
+        u.premiumPlan = days >= 365 ? 'yillik' : days >= 90 ? '3_aylik' : '1_aylik';
+      }
+      emit();
+    }
+  };
+}
+
+async function fbApi(onUser, onData) {
+  const [A,U,F] = await Promise.all(['app','auth','firestore'].map(n => import(`https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`)));
+  const app = A.getApps().length ? A.getApps()[0] : A.initializeApp(cfg), auth = U.getAuth(app), fs = F.getFirestore(app);
+  const col = F.collection(fs,'assignments'), ref = id => F.doc(fs,'assignments',id), me = () => F.doc(fs,'users',auth.currentUser.uid);
+  let off, newName = '';
+  return {
+    start() {
+      F.onSnapshot(col, s => onData(s.docs.map(d => ({...d.data(), id:d.id}))), fail);
+      U.onAuthStateChanged(auth, async user => {
+        off?.(); if (!user) return onUser(null);
+        try {
+          const r = F.doc(fs,'users',user.uid);
+          if (!(await F.getDoc(r)).exists()) await F.setDoc(r, blank(user.email, user.displayName || newName));
+          off = F.onSnapshot(r, s => onUser({uid:user.uid, ...s.data()}), fail);
+        } catch (e) { onUser(null); fail(e); }
+      });
+    },
+    login: (e,p) => U.signInWithEmailAndPassword(auth,e,p),
+    register: (e,p,n) => { newName = n; return U.createUserWithEmailAndPassword(auth,e,p); },
+    google: () => { const g = new U.GoogleAuthProvider(); g.setCustomParameters({prompt:'select_account'}); return U.signInWithPopup(auth, g); },
+    logout: () => U.signOut(auth),
+    removeMe: async () => {
+      const u = auth.currentUser;
+      if (Date.now() - new Date(u.metadata.lastSignInTime) > 3e5) throw Error('Güvenlik için çıkış yapıp tekrar giriş yap, sonra hesabını sil.');
+      off?.(); await F.deleteDoc(F.doc(fs, 'users', u.uid)); await U.deleteUser(u);
+    },
+    saveUser: p => F.updateDoc(me(), p),
+    saveAd: (id,d) => id ? F.updateDoc(ref(id), d) : F.addDoc(col, d),
+    delAd: id => F.deleteDoc(ref(id)),
+    listUsers: async () => (await F.getDocs(F.collection(fs, 'users'))).docs.map(d => ({uid:d.id, ...d.data()})),
+    setUserPremium: async (targetUid, days) => {
+      const r = F.doc(fs, 'users', targetUid);
+      if (days <= 0) return F.updateDoc(r, {isPremium:false, premiumUntil:null, premiumPlan:'', updatedAt:new Date().toISOString()});
+      const snap = await F.getDoc(r);
+      const cur = snap.data()?.premiumUntil ? new Date(snap.data().premiumUntil).getTime() : 0;
+      const base = cur > Date.now() ? cur : Date.now();
+      return F.updateDoc(r, {
+        isPremium: true,
+        premiumUntil: new Date(base + days * 864e5).toISOString(),
+        premiumPlan: days >= 365 ? 'yillik' : days >= 90 ? '3_aylik' : '1_aylik',
+        updatedAt: new Date().toISOString()
+      });
+    }
+  };
+}
+
+let api, me = null, data = [], tab = 'mine', onlyActive = false, ready = false, uid = null, pending = null, mode = '';
+const dlg = $('#dlg');
+const ALAN = {'Mühendislik':['MÜHENDİS'], 'Bilişim':['BİLİŞİM PERSONEL','PROGRAMCI','YAZILIM','BİLGİSAYAR MÜHENDİS','MÜHENDİS (BİLGİSAYAR','SİSTEM UZMAN','DEVOPS','VERİ TABANI'], 'Tekniker ve teknisyen':['TEKNİKER','TEKNİSYEN'], 'Sağlık':['HEMŞİRE','ECZACI','SAĞLIK TEKNİKERİ','TIBBİ SEKRETER','FİZYOTERAPİST','PSİKOLOG','PERFÜZYONİST'], 'Büro ve destek':['BÜRO PERSONELİ','DESTEK PERSONELİ','BÜRO YÖNETİMİ','SEKRETERLİK','MEMUR ALIM'], 'Güvenlik':['GÜVENLİK GÖREVLİSİ'], 'İşçi':['SÜREKLİ İŞÇİ','İŞÇİ ALIM'], 'İktisat, maliye, hukuk':['İKTİSAT','MÜFETTİŞ YARDIMCI','UZMAN YARDIMCI','KONTROLÖR','AVUKAT','UZMAN PERSONEL'], 'Askerî':['SUBAY ADAY','UZMAN ERBAŞ','SÖZLEŞMELİ ER'], 'Havacılık':['HAVA TRAFİK','ARFF','PİLOT SINIFI'], 'Denizcilik':['GEMİ ADAMI'], 'Mimarlık ve restorasyon':['RESTORATÖR','MİMARLIK','PEYZAJ MİMAR']};
+let ic = {}, alan = '', duz = '', feed = [], pdfs = {}, kadro = {}, metinler = {};
+const up = a => (a.full || a.title).toLocaleUpperCase('tr');
+const bul = (a, words) => words.find(w => up(a).includes(w) || (ic[a.link] || '').includes(w) || (bilgi(a)?.k.map(x => x[0] + ' ' + x[3]).join(' ') || '').toLocaleUpperCase('tr').includes(w));
+const BUYUK = t => t.toLocaleUpperCase('tr');
+const lisansIster = a => /MÜHENDİS|MÜFETTİŞ|UZMAN YARDIMCI|KONTROLÖR/.test(up(a));
+const kelimeler = () => { const k = BUYUK((me.keyword || '').trim()); return [...(ALAN[me.branch] || []), ...(k.length > 2 ? [k] : [])]; };
+const uyanKadro = (b, lv, ws) => { const kw = BUYUK((me.keyword || '').trim()); return b.k.find(([u,,d,uv,m]) => d.includes(lv) && (ws.some(w => BUYUK(u + ' ' + uv).includes(w)) || (kw.length > 2 && BUYUK(m).includes(kw))))?.[0] || ''; };
+function uygun(a) {
+  if (!me?.branch) return '';
+  if (!a.feed) return a.educationLevel === me.educationLevel && low(a.branch) === low(me.branch) ? a.branch : '';
+  const lv = me.educationLevel?.[0], b = bilgi(a);
+  if (b) return uyanKadro(b, lv, kelimeler());
+  return lisansIster(a) && lv === 'L' ? bul(a, kelimeler()) || '' : '';
+}
+function belki(a) {
+  if (!me?.branch || !a.feed || uygun(a)) return false;
+  const lv = me.educationLevel?.[0], b = bilgi(a), ws = kelimeler();
+  if (b) return b.k.some(([u,,d,uv]) => !d && ws.some(w => BUYUK(u + ' ' + uv).includes(w)));
+  return !(lisansIster(a) && lv !== 'L') && !!bul(a, ws);
+}
+function uyar(a) {
+  const b = bilgi(a);
+  if (b) return b.k.some(([u,,d,uv]) => (!duz || d.includes(duz)) && (!alan || ALAN[alan].some(w => BUYUK(u + ' ' + uv).includes(w))));
+  const dz = a.feed ? (lisansIster(a) ? 'L' : '') : a.educationLevel?.[0];
+  return (!duz || dz === duz) && (!alan || !!bul(a, ALAN[alan]));
+}
+const genel = a => a.feed && !ic[a.link] && !bilgi(a) && !uygun(a) && !bul(a, Object.values(ALAN).flat());
+const AY = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const baslik = t => t.toLocaleLowerCase('tr').replace(/(^|[\s(\/.\d-])(\p{L})/gu, (m, p, c) => p + c.toLocaleUpperCase('tr')).replace(/ (Ve|İle) /g, m => m.toLocaleLowerCase('tr')).replace(/(Arff|Dhmi|Tcdd|Spk)/g, m => m.toLocaleUpperCase('tr'));
+const toast = m => { $('#toast').textContent = m; setTimeout(() => $('#toast').textContent = '', 3500); };
+const ERR = {'auth/unauthorized-domain':`Firebase > Authentication > Settings > Authorized domains bölümüne ${location.hostname} adresini ekle.`,'auth/popup-blocked':'Tarayıcı Google penceresini engelledi.','auth/operation-not-allowed':'Bu giriş yöntemi kapalı.','auth/invalid-credential':'E-posta veya şifre hatalı.','auth/email-already-in-use':'Bu e-posta zaten kayıtlı.','auth/popup-closed-by-user':'Google penceresi kapatıldı.','permission-denied':'Veritabanı izin vermedi.','unavailable':'Veritabanına ulaşılamadı.'};
+const fail = e => { const m = ERR[e.code] || e.message; const p = $('#dlg[open] .err'); p ? p.textContent = m : toast(m); };
+const run = p => Promise.resolve(p).catch(fail);
+const open = (html, m) => { mode = m; dlg.className = m === 'detail' ? 'genis' : ''; $('#dlgBody').innerHTML = html; dlg.open || dlg.showModal(); };
+const followed = id => me?.bookmarks?.[id] !== undefined;
+const band = min => me?.score == null || !min ? '' : me.score >= min + 2 ? 'Üst Bant' : me.score >= min - 2 ? 'Sınır Bant' : 'Yakın Takip';
+const delta = a => { const d = a.quota - a.prevQuota; return `<span class="${d>0?'up':d<0?'down':''}">${d>0?'▲ +'+d:d<0?'▼ '+d:'Değişmedi'}</span>`; };
+const pool = () => [...data, ...feed];
+const BM_STATES = ['İnceliyorum','Belgeler Hazır','Başvurdum','Sonuç Bekliyorum'];
+let cmpIds = [], bmFilter = '', onlyMyMatch = false;
+const getTextForAd = a => {
+  const b = bilgi(a);
+  return [a.full || a.title || '', metinler[a.link] || '', ...(b?.k || []).map(x => x[0] + ' ' + x[3] + ' ' + x[4])].join(' ');
+};
+function extractSart(a) {
+  const raw = getTextForAd(a), lowTxt = raw.toLocaleLowerCase('tr'), upTxt = raw.toLocaleUpperCase('tr');
+  const kpssMin = Number((raw.match(/en\s+az\s+(\d{2}(?:[.,]\d{1,2})?)\s*(?:ve\s+üzeri\s*)?puan/i)?.[1] || '').replace(',', '.')) || null;
+  const yasM = raw.match(/(\d{2})\s*yaşını\s*doldurmamış|en\s*fazla\s*(\d{2})\s*yaş|(\d{2})\s*yaşından\s*gün\s*almamış/i);
+  const yasMax = yasM ? Number(yasM[1] || yasM[2] || yasM[3]) : null;
+  const puanTurleri = [...new Set(upTxt.match(/ P(?:3|93|94) /g) || [])];
+  const yds = / (YDS|E-YDS|YÖKDİL|KPDS|YABANCI DİL) /.test(upTxt);
+  const askerlik = /askerlik|muvazzaf/.test(lowTxt);
+  const ehliyet = /ehliyet|sürücü belgesi| [abcde]\s*sınıfı\s*(ehliyet|sürücü)/i.test(raw);
+  const mulakat = /mülakat|sözlü\s+sınav|uygulamalı\s+sınav/.test(lowTxt);
+  return { kpssMin, yasMax, puanTurleri, yds, askerlik, ehliyet, mulakat };
+}
+function sartHtml(a) {
+  if (premLocked('sartAnaliz')) {
+    return '<div class="prem-lock"><div><b>Otomatik “Neden Uygun Değilim?” analizi Premium’da</b><small>KPSS alt puanı, yaş sınırı, YDS, ehliyet, askerlik ve mülakat şartlarını tek bakışta gör.</small></div><button type="button" class="main" data-act="premium">Premium Al</button></div>';
+  }
+  const s = extractSart(a), items = [];
+  if (s.kpssMin) {
+    if (me?.score != null) { const ok = me.score >= s.kpssMin; items.push([ok ? 'ok' : 'bad', ok ? '✓' : '✕', `KPSS en az ${s.kpssMin} (senin: ${num(me.score)})`]); }
+    else items.push(['warn', '!', `KPSS en az ${s.kpssMin} puan`]);
+  } else items.push(['ok', '•', s.puanTurleri.length ? `Puan türü: ${s.puanTurleri.join(' / ')}` : 'İlanda sabit alt puan belirtilmemiş']);
+  if (s.yasMax) {
+    if (me?.birthYear) { const yas = new Date().getFullYear() - Number(me.birthYear); const ok = yas <= s.yasMax; items.push([ok ? 'ok' : 'bad', ok ? '✓' : '✕', `Yaş sınırı: en fazla ${s.yasMax} (yaklaşık ${yas})`]); }
+    else items.push(['warn', '!', `Yaş sınırı: en fazla ${s.yasMax}`]);
+  }
+  if (s.yds) items.push(['warn', '!', 'Yabancı dil / YDS şartı geçiyor']);
+  if (s.ehliyet) items.push(['warn', '!', 'Ehliyet / sürücü belgesi şartı geçiyor']);
+  if (s.askerlik) items.push(['warn', '!', 'Askerlik şartı metinde yer alıyor']);
+  items.push([s.mulakat ? 'warn' : 'ok', s.mulakat ? '!' : '✓', s.mulakat ? 'Sözlü sınav / mülakat bilgisi var' : 'Metinde mülakat ifadesi bulunamadı']);
+  return `<div class="sart-grid">${items.map(([c, icn, t]) => `<div class="sart-item ${c}"><b>${icn}</b><span>${esc(t)}</span></div>`).join('')}</div><small>Otomatik metin taramasıdır; başvuru öncesi resmî ilanı mutlaka doğrula.</small>`;
+}
+function renderCmpBar() {
+  const bar = $('#cmpBar'); if (!bar) return;
+  if (!cmpIds.length) { bar.hidden = true; return; }
+  bar.hidden = false;
+  bar.innerHTML = `<span>${cmpIds.length} ilan seçili</span><button type="button" class="go" data-act="openCmp">Karşılaştır</button><button type="button" class="clr" data-act="clearCmp">Temizle</button>`;
+}
+function openCompareModal() {
+  if (premLocked('karsilastir')) return premiumModal();
+  const list = cmpIds.map(id => pool().find(x => x.id === id)).filter(Boolean);
+  if (!list.length) return toast('Karşılaştırmak için en az 1 ilan seç.');
+  const rows = [
+    ['Kurum', a => esc(baslik(a.institution || '—'))],
+    ['İlan türü', a => esc(a.type || '—')],
+    ['Son başvuru', a => esc(kalan(a) || 'Belirtilmemiş')],
+    ['Kontenjan', a => esc(String(bilgi(a)?.toplam || a.quota || 'İlana bak'))],
+    ['KPSS alt puan', a => { const s = extractSart(a); return s.kpssMin ? `En az ${s.kpssMin}` : (s.puanTurleri.join(' / ') || 'Belirtilmemiş'); }],
+    ['Yaş sınırı', a => { const s = extractSart(a); return s.yasMax ? `En fazla ${s.yasMax}` : 'Belirtilmemiş'; }],
+    ['YDS / Dil', a => extractSart(a).yds ? 'Var' : 'Yok / Belirtilmemiş'],
+    ['Ehliyet', a => extractSart(a).ehliyet ? 'Var' : 'Yok / Belirtilmemiş'],
+    ['Mülakat / Sözlü', a => extractSart(a).mulakat ? 'Var' : 'Yok / Belirtilmemiş'],
+    ['PDF Sayısı', a => String((pdfs[a.link] || []).length)]
+  ];
+  open(`<h2>İlan Karşılaştırma</h2><small>Seçili ${list.length} ilan yan yana:</small><div class="tablo"><table><tr><th>Özellik</th>${list.map(a => `<th>${esc(baslik(a.title).slice(0, 48))}</th>`).join('')}</tr>${rows.map(([lbl, fn]) => `<tr><td><b>${lbl}</b></td>${list.map(a => `<td>${fn(a)}</td>`).join('')}</tr>`).join('')}</table></div>`, 'detail');
+  dlg.scrollTop = 0;
+}
+const safe = u => /^https?:\/\//.test(u);
+function card(a, own, note) {
+  const out = (u, t) => safe(u) ? `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
+  const curSt = me?.bookmarkStatus?.[a.id] || 'İnceliyorum';
+  const cmpOn = cmpIds.includes(a.id);
+  const foot = `${note ? `<div class="row" style="margin-top:4px"><select class="status-sel" data-bstatus="${esc(a.id)}" aria-label="Başvuru durumu">${BM_STATES.map(s => `<option ${curSt===s?'selected':''}>${s}</option>`).join('')}</select></div><textarea id="n-${esc(a.id)}" maxlength="300" placeholder="Kişisel notunuz" aria-label="Kişisel not">${esc(me.bookmarks[a.id])}</textarea><button data-note="${esc(a.id)}">Notu kaydet</button>` : ''}
+  <div class="row">${a.feed ? '' : `<button data-open="${esc(a.id)}">Detay</button>`}<button class="${followed(a.id)?'':'main'}" data-bm="${esc(a.id)}">${followed(a.id)?(note?'Listeden çıkar':'Takipte ✓'):'Takibe Al'}</button><button type="button" class="${cmpOn?'main':''}" data-cmp="${esc(a.id)}">${cmpOn?'Seçildi ✓':'+ Kıyasla'}</button></div></article>`;
+  const n = a.feed && (bilgi(a)?.toplam || a.full.toLocaleUpperCase('tr').match(/(?<![\d./-])(\d{1,3}(?:\.\d{3})+|\d{1,3})\s+(?:ADET\s+|KİŞİLİK\s+)?(?:SÖZLEŞMELİ|SÜREKLİ|UZMAN|MÜFETTİŞ)/)?.[1]);
+  if (a.feed) {
+    const [, m, d] = a.date.split('-'), w = uygun(a);
+    return `<article class="bilet ${kalan(a) === 'Süre doldu' ? 'old' : ''}" data-id="${esc(a.id)}"><div class="kocan"><b>${esc(d)}</b><small>${AY[m - 1] || ''}</small>${me && n ? `<em>${n} kişi</em>` : ''}</div><div class="body"><small>${esc(baslik(a.institution))}</small><h3>${esc(baslik(a.title))}</h3><span class="tur">${esc(a.type)}</span>${rozet(a)}${matchBadgeHtml(a)}${rekabetPillHtml(a)}${bilgi(a) ? `<small><b>Kadrolar:</b> ${esc(bilgi(a).k.slice(0, 3).map(x => x[0]).join(', '))}${bilgi(a).k.length > 3 ? ` ve ${bilgi(a).k.length - 3} grup daha` : ''}</small>` : ''}${w ? `<span class="chip">✓ Sana uygun: ${esc(bilgi(a) ? w : baslik(w))}</span>` : ''}<button class="main" data-open="${esc(a.id)}">Ayrıntılar ve kadrolar</button>${out(a.link, 'Resmî ilanı aç')}${me && !premLocked('pdfLinks') ? (pdfs[a.link] || []).map((u,i) => out(u, 'PDF '+(i+1))).join('') : ''}${foot.replace('</article>', '</div></article>')}`;
+  }
+  return `<article class="card ${a.status==='archived'?'old':''}"><small>${esc(a.institution)}, ${esc(a.city)}${a.status==='archived'?' (arşiv)':''}</small><div><h3>${esc(a.title)}</h3><small>${esc(a.educationLevel)}, ${esc(a.branch)}</small></div><div class="nums"><div><b>${num(a.lastMinScore)}</b><small>son taban</small></div><div><b>${num(a.quota)}</b><small>kontenjan</small></div>${delta(a)}</div>${own && band(a.lastMinScore) ? `<span class="chip">${band(a.lastMinScore)}</span>` : ''}${foot}`;
+}
+const sorted = l => [...l].sort((a,b) => (a.status==='archived' || kalan(a)==='Süre doldu') - (b.status==='archived' || kalan(b)==='Süre doldu'));
+const FILTERS = [['fType','type','Tüm ilan türleri'],['fLevel','educationLevel','Tüm mezuniyetler'],['fBranch','branch','Tüm branşlar'],['fCity','city','Tüm şehirler'],['fInst','institution','Tüm kurumlar']];
+function fillFilters() {
+  for (const [id,key,all] of FILTERS) {
+    const s = $('#'+id), v = s.value;
+    s.innerHTML = `<option value="">${all}</option>` + [...new Set(pool().map(a => a[key]).filter(Boolean))].sort((a,b) => a.localeCompare(b,'tr')).map(x => `<option>${esc(x)}</option>`).join('');
+    s.value = v; s.hidden = s.options.length < 2;
+  }
+}
+function getSavedFilters() { try { return JSON.parse(localStorage.getItem('kadrola_saved_filters')) || []; } catch { return []; } }
+function setSavedFilters(arr) { try { localStorage.setItem('kadrola_saved_filters', JSON.stringify(arr)); } catch {} }
+function renderSavedFilters() {
+  const el = $('#savedFilters'); if (!el) return;
+  const sfs = getSavedFilters();
+  el.innerHTML = `<button type="button" class="smart-flt ${onlyMyMatch?'on':''}" data-act="toggleSmartMatch">★ Sadece Uygunlarım ${isPrem(me)?(onlyMyMatch?'(Açık)':''):'(PRO)'}</button>` + sfs.map((sf, i) => `<span class="sf-chip"><button type="button" data-sfapply="${i}">${esc(sf.label)}</button><button type="button" data-sfdel="${i}" aria-label="Sil">×</button></span>`).join('') + `<button type="button" class="sf-save" data-act="saveFilter">+ Bu filtreyi kaydet</button>`;
+}
+function renderList() {
+  const q = low($('#q').value), sortMode = $('#fSort')?.value || '';
+  let list = sorted(pool()).filter(a => FILTERS.every(([id,k]) => !$('#'+id).value || a[k] === $('#'+id).value) && low([a.institution,a.title,a.branch,a.city,a.type,ic[a.link]].join(' ')).includes(q) && uyar(a));
+  if (onlyMyMatch && !premLocked('akilliFiltre') && me?.branch) {
+    list = list.filter(a => {
+      if (!uygun(a) && !belki(a)) return false;
+      const s = extractSart(a);
+      if (s.kpssMin && me.score != null && me.score < s.kpssMin) return false;
+      if (s.yasMax && me.birthYear && (new Date().getFullYear() - Number(me.birthYear)) > s.yasMax) return false;
+      return true;
+    });
+  }
+  if (sortMode === 'deadline') {
+    list.sort((a, b) => {
+      const sa = sonGun(a), sb = sonGun(b);
+      const ta = sa ? zaman(sa).getTime() : 9e15, tb = sb ? zaman(sb).getTime() : 9e15;
+      return (ta < Date.now()) - (tb < Date.now()) || ta - tb;
+    });
+  } else if (sortMode === 'quota') list.sort((a, b) => getQuotaNum(b) - getQuotaNum(a));
+  else if (sortMode === 'newest') list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  renderSavedFilters();
+  $('#say').textContent = list.length;
+  $('#duzey').innerHTML = [['','Tüm düzeyler'],['O','Lise'],['Ö','Ön lisans'],['L','Lisans']].map(([k,t]) => `<button class="${duz===k?'main':''}" data-duz="${k}">${t}</button>`).join('');
+  $('#chips').innerHTML = ['', ...Object.keys(ALAN).filter(k => pool().some(a => bul(a, ALAN[k])))].map(k => `<button class="${alan===k?'main':''}" data-alan="${k}">${k || 'Tümü'}</button>`).join('');
+  $('#list').innerHTML = list.map((a,i) => card(a) + (i%5===4 ? '<aside class="card ad" data-size="Doğal reklam">Sponsorlu / Duyuru</aside>' : '')).join('') || '<p>Eşleşen kadro yok. Filtreleri değiştirin.</p>';
+}
+
+const profileForm = () => `<form class="prof">
+<label>Mezuniyet türü<select name="educationLevel" required><option value="">Seçin</option>${LEVELS.map(l => `<option ${me.educationLevel===l?'selected':''}>${l}</option>`).join('')}</select></label>
+<label>Alanın<select name="branch" required><option value="">Seçin</option>${[...Object.keys(ALAN),'Diğer'].map(x => `<option ${me.branch===x?'selected':''}>${x}</option>`).join('')}</select></label>
+<label>Unvan veya bölüm (isteğe bağlı)<input name="keyword" value="${esc(me.keyword)}" placeholder="ör. elektrik, hemşire, restoratör"></label>
+<label>KPSS puanı<input name="score" type="number" step="0.001" min="0" max="100" value="${esc(me.score)}"></label>
+<label>Branş sıralaması<input name="branchRank" type="number" min="1" value="${esc(me.branchRank)}"></label>
+<label>Doğum yılı (yaş şartı kontrolü için)<input name="birthYear" type="number" min="1950" max="2012" placeholder="ör. 2001" value="${esc(me.birthYear)}"></label>
+<button class="main">Profili kaydet</button></form>`;
+
+function renderPanel() {
+  if (!me) return $('#panel').innerHTML = '';
+  const saved = pool().filter(a => followed(a.id));
+  const mine = sorted(pool()).filter(a => uygun(a) && kalan(a) !== 'Süre doldu' && (!onlyActive || a.status === 'active'));
+  const other = pool().filter(a => (belki(a) || genel(a)) && kalan(a) !== 'Süre doldu');
+  const list = (l, empty, note) => `<div class="grid">${l.map(a => card(a, true, note)).join('') || `<p>${empty}</p>`}</div>`;
+  const body = tab === 'mine' ? `<h3>Sana uygun (${mine.length})</h3>${list(mine, 'Taranan ilanlarda alanın geçmiyor. Aşağıdakilerin detayına bak.')}<h3>Kadrosunu ya da düzeyini kontrol et (${other.length})</h3>${list(other, 'İlan yok.')}`
+    : tab === 'saved' ? `${timelineHtml(saved)}<div class="chips" style="padding-top:4px">${['',...BM_STATES].map(s => `<button type="button" class="${bmFilter===s?'main':''}" data-bmf="${s}">${s || 'Tümü'} (${s ? saved.filter(a => (me.bookmarkStatus?.[a.id]||'İnceliyorum')===s).length : saved.length})</button>`).join('')}</div>${list(saved.filter(a => !bmFilter || (me.bookmarkStatus?.[a.id]||'İnceliyorum')===bmFilter), 'Bu durumda ilan yok.', true)}<div class="row" style="margin-top:8px"><button type="button" data-act="exportCsv">📥 Excel / CSV İndir ${isPrem(me)?'':'(PRO)'}</button><button type="button" data-act="exportIcs">📅 Takvime Ekle (.ics) ${isPrem(me)?'':'(PRO)'}</button></div>`
+    : `<div class="card">${profileForm()}<button data-act="sil">Hesabımı sil</button></div>`;
+  const limitTxt = premLocked('sinirsizTakip') ? ` / ${PCFG.maxFreeBookmarks || 3}` : '';
+  const premBar = isPrem(me)
+    ? `<div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0"><div><span class="prem-badge">★ Kadrola Premium</span><small style="margin-top:4px">${me.role === 'admin' ? 'Yönetici hesabı' : `Bitiş: ${premDate(me)} (${premDaysLeft(me)} gün kaldı)`}</small></div><button type="button" data-act="premium">Süreyi uzat</button></div>`
+    : `<div class="prem-cta"><div><b>Kadrola Premium’a geç</b><small>Anlık branş bildirimi, puan analizi, direkt PDF, sınırsız takip ve reklamsız görünüm.</small></div><button type="button" data-act="premium">Neler var?</button></div>`;
+  $('#panel').innerHTML = `<h1>Merhaba ${esc(me.displayName || me.email)} ${isPrem(me) ? '<span class="prem-badge">PRO</span>' : ''}</h1>${premBar}<div class="ozet"><div class="card"><b>${mine.length}</b><small>sana uygun</small></div><div class="card"><b>${saved.length}${limitTxt}</b><small>takipte</small></div><div class="card"><b>${esc(me.branch || 'Alan seç')}</b><small>${esc(me.educationLevel)}</small></div></div><div class="row">${[['mine','Sana Özel'],['saved','Takip Listem'],['profile','Profil Ayarları']].map(([k,t]) => `<button class="${tab===k?'main':''}" data-tab="${k}">${t}</button>`).join('')}</div>${body}<div class="card" style="margin-top:12px"><h3>Hızlı Not Defterim</h3><textarea id="quickMemo" rows="3" placeholder="Hatırlatmalarını buraya yaz...">${esc(localStorage.getItem('kadrola_memo') || '')}</textarea><div class="row" style="margin-top:4px"><button type="button" data-act="saveMemo">Notu kaydet</button></div></div>`;
+}
+let adminUserCache = [];
+function renderAdminUsers() {
+  const el = $('#adminUsers'); if (!el) return;
+  if (!adminUserCache.length) { el.innerHTML = '<small>Kullanıcı listesini görmek için “Listeyi yenile”ye tıkla.</small>'; return; }
+  const q = low($('#userSearch')?.value || '');
+  const list = adminUserCache.filter(u => !q || low(u.email + ' ' + u.displayName).includes(q));
+  el.innerHTML = list.map(u => {
+    const active = isPrem(u);
+    const st = u.role === 'admin' ? '<span class="prem-badge">Admin</span>' : active ? `<span class="prem-badge">Premium · ${premDate(u)}</span>` : '<small>Ücretsiz</small>';
+    return `<div class="user-row"><div><b>${esc(u.displayName || 'İsimsiz')}</b><small>${esc(u.email)}</small>${st}</div><div class="row" style="margin-top:0"><button type="button" data-puid="${esc(u.uid)}" data-pdays="30">+30g</button><button type="button" data-puid="${esc(u.uid)}" data-pdays="90">+90g</button><button type="button" data-puid="${esc(u.uid)}" data-pdays="365">+365g</button>${active && u.role !== 'admin' ? `<button type="button" data-puid="${esc(u.uid)}" data-pdays="0">İptal</button>` : ''}</div></div>`;
+  }).join('') || '<small>Eşleşen kullanıcı yok.</small>';
+}
+async function loadAdminUsers() { try { adminUserCache = await api.listUsers(); renderAdminUsers(); toast(`${adminUserCache.length} kullanıcı yüklendi`); } catch (e) { fail(e); } }
+function renderAdmin() {
+  $('#adminList').innerHTML = data.map(a => `<div class="card"><h3>${esc(a.title)}</h3><small>${esc(a.institution)}, ${esc(a.city)}</small><div class="row"><button data-edit="${esc(a.id)}">Düzenle</button><button data-arch="${esc(a.id)}">${a.status==='active'?'Arşivle':'Aktif yap'}</button><button data-del="${esc(a.id)}">Sil</button></div></div>`).join('');
+  renderAdminUsers();
+}
+function route() {
+  let v = location.hash.slice(1) || 'home';
+  if (!['home','duyurular','panel','admin'].includes(v)) v = 'home';
+  if ((v === 'panel' || v === 'admin') && !me) { if (ready && !dlg.open) authModal(); v = 'home'; }
+  if (v === 'admin' && me.role !== 'admin') { location.hash = 'panel'; return; }
+  for (const s of ['home','duyurular','panel','admin']) $('#'+s).hidden = s !== v;
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#'+v));
+  updateMiniKado();
+}
+function render() {
+  $('#adminLink').hidden = me?.role !== 'admin';
+  $('#authBtn').textContent = me ? 'Çıkış yap' : 'Giriş yap';
+  const ph = $('#premHdrBtn'); if (ph) ph.textContent = isPrem(me) ? '★ PRO' : '★ Premium Al';
+  renderCmpBar(); updateMiniKado();
+  document.body.classList.toggle('is-prem', isPrem(me) && !!PCFG.features?.reklamsiz);
+  renderNabiz(); renderPremSpot(); renderTop3(); fillFilters(); renderList(); renderPanel(); renderAdmin(); route();
+}
+const authModal = () => open(`<h2>Giriş yap veya kayıt ol</h2><form id="authF"><input name="name" placeholder="Ad soyad (yalnızca kayıt)" autocomplete="name"><input name="email" type="email" placeholder="E-posta" autocomplete="email" required><input name="pass" type="password" placeholder="Şifre (en az 6 karakter)" minlength="6" required><small class="err down"></small><button class="main" value="in">Giriş yap</button><button value="up">Kayıt ol</button></form><button data-act="google">Google ile devam et</button>`, 'auth');
+function premiumModal() {
+  const emailBox = me ? `<div class="prem-copy"><small style="width:100%">Shopier <b>Sipariş Notu</b> alanına bu e-postayı yapıştır:</small><code id="copyEmail">${esc(me.email)}</code><button type="button" class="main" data-act="copyEmail">Kopyala</button></div>` : `<div class="prem-lock"><div><b>Önce giriş yap</b><small>Ödemenin hesabına tanımlanması için giriş yapmalısın.</small></div><button type="button" class="main" data-act="gateLogin">Giriş yap</button></div>`;
+  const plans = (PCFG.plans || []).map(p => `<div class="prem-plan ${p.popular ? 'pop' : ''}">${p.popular ? '<span class="tag">En çok tercih edilen</span>' : ''}<b>${esc(p.name)}</b><b class="fiyat">${esc(p.price)}</b><small>${esc(p.note || '')}</small><button type="button" class="${p.popular ? 'main' : ''}" data-shopier="${esc(p.url)}">Shopier ile Satın Al</button></div>`).join('');
+  open(`<h2>Kadrola Premium</h2><small>İlanı herkes görür; Premium ile zaman kazanırsın.</small><ul class="prem-list"><li>Gizli / Tuzak Şart Dedektörü</li><li>Rekabet Yoğunluğu Tahmini</li><li>Bugün Önceliğin Top 3 & Zaman Çizelgesi</li><li>% Uyum Skoru & Sadece Uygunlarım filtresi</li><li>3’lü ilan karşılaştırma & Puan analizi</li><li>Excel/CSV, .ics Takvim, Direkt PDF & Reklamsız kullanım</li></ul>${emailBox}<div class="prem-plans">${plans}</div>`, 'detail');
+  dlg.scrollTop = 0;
+}
+function toggle(id) {
+  if (!me) { pending = id; return authModal(); }
+  const b = {...me.bookmarks}, limit = PCFG.maxFreeBookmarks || 3;
+  if (followed(id)) delete b[id];
+  else {
+    if (premLocked('sinirsizTakip') && Object.keys(b).length >= limit) { toast(`Ücretsiz planda en fazla ${limit} ilan takip edebilirsin.`); return premiumModal(); }
+    b[id] = '';
+  }
+  run(api.saveUser({bookmarks:b}));
+}
+const SON_YEDEK = {};
+function duzeyBul(t) {
+  const u = t.toLocaleUpperCase('tr'), p = (/P ?94/.test(u) ? 'O' : '') + (/P ?93/.test(u) ? 'Ö' : '') + (/P ?3(?!\d)/.test(u) ? 'L' : '');
+  return p || ((/ORTAÖĞRETİM|LİSE/.test(u) ? 'O' : '') + (/ÖN ?LİSANS|MESLEK YÜKSEK/.test(u) ? 'Ö' : '') + (/LİSANS/.test(u.replace(/ÖN ?LİSANS/g, '')) ? 'L' : ''));
+}
+function resmi(v) {
+  const k = [];
+  for (const x of v.alt || []) {
+    if (x.ilanBaslik) k.push([x.ilanBaslik.trim(), 0, duzeyBul(x.ilanBaslik + ' ' + (x.ilanMetni || '')), x.unvan || '', x.ilanMetni || '', []]);
+    else if (x.il && k.length) { k.at(-1)[1] += Number(x.kontenjan) || 0; k.at(-1)[5].push(x.il.split(' / ')[0]); }
+  }
+  if (!k.length) return null;
+  const m = k.map(x => x[4]).join(' '), kodlar = [...new Set(m.match(/\bP(?:3|93|94)\b/g) || [])], min = m.match(/en az (\d{2}) (?:ve üzeri )?puan/i)?.[1];
+  return {k, ogr:[...new Set(k.flatMap(x => [...x[2]]))].join(''), toplam:k.reduce((t, x) => t + x[1], 0), kpss:kodlar.join(' / ') + (min ? ` en az ${min}` : '')};
+}
+const TABAN = [['Destek Personeli','O','68,86'],['Destek Personeli','Ö','75,88'],['Mühendis','L','71,59'],['Tekniker','Ö','71,34'],['Büro Personeli','L','69,23'],['Büro Personeli','Ö','72,61'],['Teknisyen','O','69,03']];
+const DUZEY = {O:'Lise', 'Ö':'Ön lisans', L:'Lisans'};
+const bilgi = a => { const v = kadro[a.link]; if (!v) return null; if (v._b === undefined) v._b = resmi(v); return v._b; };
+const sonGun = a => kadro[a.link]?.tarih || SON_YEDEK[String(a.id).slice(0, 8)];
+const zaman = son => { if (son.includes('-')) return new Date(son.length < 11 ? son + 'T23:59:00+03:00' : son.replace(' ', 'T').slice(0, 19) + '+03:00'); const [g, saat = '23.59'] = son.split(' '), [d, m, y] = g.split('.'); return new Date(`${y}-${m}-${d}T${saat.replace('.', ':')}:00+03:00`); };
+function kalan(a) { const s = sonGun(a); if (!s) return ''; const ms = zaman(s) - Date.now(); return ms < 0 ? 'Süre doldu' : ms < 864e5 ? 'Son 24 saat' : `${Math.floor(ms / 864e5)} gün kaldı`; }
+let yeni = new Set();
+function yeniBul() { try { const eski = JSON.parse(localStorage.getItem('gorulen')); if (eski) yeni = new Set(feed.map(a => a.id).filter(id => !eski.includes(id))); localStorage.setItem('gorulen', JSON.stringify(feed.map(a => a.id))); } catch {} }
+const rozet = a => { const k = kalan(a); return (yeni.has(a.id) ? '<span class="sure yeni">Yeni</span>' : '') + (k ? `<span class="sure ${k === 'Son 24 saat' ? 'acil' : ''}">${k}</span>` : ''); };
+const getQuotaNum = a => { if (bilgi(a)?.toplam) return Number(bilgi(a).toplam) || 0; if (a.quota) return Number(a.quota) || 0; const m = String(a.full || a.title || '').toLocaleUpperCase('tr').match(/(?<![\d./-])(\d{1,3}(?:\.\d{3})+|\d{1,4})\s+(?:ADET\s+|KİŞİLİK\s+)?(?:SÖZLEŞMELİ|SÜREKLİ|UZMAN|MÜFETTİŞ|MEMUR|PERSONEL)/); return m ? Number(m[1].replace(/\./g, '')) : 0; };
+function computeMatchPct(a) {
+  if (!me || !me.branch) return null;
+  let score = 40;
+  if (uygun(a)) score += 35; else if (belki(a)) score += 18; else score -= 12;
+  const s = extractSart(a);
+  if (s.kpssMin && me.score != null) score += me.score >= s.kpssMin ? 15 : -25; else if (me.score != null) score += 8;
+  if (s.yasMax && me.birthYear) score += (new Date().getFullYear() - Number(me.birthYear)) <= s.yasMax ? 10 : -28; else score += 5;
+  return Math.max(12, Math.min(98, Math.round(score)));
+}
+function matchBadgeHtml(a) {
+  if (premLocked('uygunlukYuzde')) return `<button type="button" class="match-pill lock" data-act="premium">🔒 % Uyum (PRO)</button>`;
+  const pct = computeMatchPct(a); if (pct == null) return '';
+  return `<span class="match-pill ${pct>=75?'hi':pct>=50?'mid':'lo'}">%${pct} Uyum</span>`;
+}
+function renderPremSpot() {
+  const el = $('#premSpot'); if (!el) return;
+  if (isPrem(me)) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<div class="prem-spot"><div style="flex:1;min-width:220px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="prem-badge">★ PRO</span><b style="font-size:18px">Kadrola Premium ile rakiplerinin önüne geç</b></div><small>Sana uygunluk yüzdesi, şart analizi ve reklamsız kullanım tek pakette.</small></div><button type="button" class="prem-btn" data-act="premium">★ Premium’a Geç</button></div>`;
+}
+function extractTuzak(a) {
+  const lowTxt = getTextForAd(a).toLocaleLowerCase('tr'), flags = [];
+  if (/ikamet|adrese dayalı|ilinde ikamet/.test(lowTxt)) flags.push('İkametgah şartı');
+  if (/en az \d+ yıl|tecrübe|deneyim|sgk hizmet/.test(lowTxt)) flags.push('Deneyim / SGK şartı');
+  if (/vardiya|gece çalış|seyahat engeli/.test(lowTxt)) flags.push('Vardiya / seyahat şartı');
+  if (/\bboy\b|\bkilo\b|fiziki yeterlilik|sağlık kurulu/.test(lowTxt)) flags.push('Fiziki / sağlık raporu');
+  if (/sertifika|ustalık|güvenlik kartı|\bsrc\b/.test(lowTxt)) flags.push('Özel sertifika / belge');
+  return flags;
+}
+function tuzakHtml(a) {
+  if (premLocked('tuzakSart')) return '<div class="prem-lock"><div><b>Gizli / Tuzak Şart Dedektörü Premium’da</b></div><button type="button" class="main" data-act="premium">Kilidi Aç</button></div>';
+  const flags = extractTuzak(a);
+  if (!flags.length) return '<div class="sart-item ok"><b>✓</b><span>İlan metninde ek bir kısıt tespit edilmedi.</span></div>';
+  return `<div class="tuzak-box"><b>⚠ ${flags.length} kritik şart tespit edildi</b><div class="tuzak-tags">${flags.map(f => `<span class="tuzak-tag">${esc(f)}</span>`).join('')}</div></div>`;
+}
+function rekabetPillHtml(a) {
+  if (premLocked('rekabet')) return '';
+  const q = getQuotaNum(a), s = extractSart(a), b = (s.yds?2:0) + (s.ehliyet?1:0) + extractTuzak(a).length;
+  const [cls, lbl] = (q>=50 || b>=3) ? ['low','🟢 Düşük Rekabet'] : (q>0 && q<=5 && b<=1) ? ['hi','🔴 Yoğun Başvuru'] : ['mid','🟡 Orta Rekabet'];
+  return `<span class="rek-pill ${cls}">${lbl}</span>`;
+}
+function renderTop3() {
+  const el = $('#top3Box'); if (!el) return;
+  const active = pool().filter(a => a.status !== 'archived' && kalan(a) !== 'Süre doldu');
+  if (!active.length) { el.hidden = true; return; }
+  el.hidden = false;
+  if (premLocked('top3')) { el.innerHTML = `<div class="top3-wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>🎯 Bugün Önceliğin: Top 3 İlan (PRO)</b></div><button type="button" class="prem-btn" data-act="premium">★ Kilidi Aç</button></div></div>`; return; }
+  const scored = [...active].map(a => ({a, pts: (computeMatchPct(a)??55) + Math.min(20, Math.log10(getQuotaNum(a)+1)*8)})).sort((x,y) => y.pts - x.pts).slice(0,3);
+  el.innerHTML = `<div class="top3-wrap"><b>🎯 Bugün Önceliğin: Top 3 İlan</b><div class="top3-grid">${scored.map(({a},i) => `<div class="top3-item" data-open="${esc(a.id)}"><small>${i+1}. Öncelik</small><b>${esc(baslik(a.institution || a.title).slice(0,44))}</b></div>`).join('')}</div></div>`;
+}
+function timelineHtml(saved) {
+  const dated = saved.filter(a => sonGun(a)).sort((a,b) => zaman(sonGun(a)) - zaman(sonGun(b)));
+  if (!dated.length) return '';
+  return `<div class="card" style="margin-bottom:12px"><h3>📅 Başvuru Zaman Çizelgesi</h3><div class="tl-wrap">${dated.map(a => `<div class="tl-item"><b>${zaman(sonGun(a)).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}</b> — ${esc(baslik(a.title).slice(0,56))}</div>`).join('')}</div></div>`;
+}
+function renderNabiz() {
+  const el = $('#nabiz'); if (!el) return;
+  const active = pool().filter(a => a.status !== 'archived' && kalan(a) !== 'Süre doldu');
+  const closing48 = active.filter(a => { const s = sonGun(a); if (!s) return false; const ms = zaman(s) - Date.now(); return ms > 0 && ms < 1728e5; });
+  const totalQ = active.reduce((sum, a) => sum + getQuotaNum(a), 0);
+  el.innerHTML = `<div class="nabiz-k"><small>Açık ilan</small><b>${active.length}</b></div><div class="nabiz-k ${closing48.length?'acil':''}"><small>48 saat içinde kapanan</small><b>${closing48.length}</b></div><div class="nabiz-k"><small>Tahmini toplam kontenjan</small><b>${totalQ ? totalQ.toLocaleString('tr-TR') : '—'}</b></div>`;
+}
+const EPOSTA = 'karahayasin@gmail.com', ILET = `<a class="chip" href="mailto:${EPOSTA}">${EPOSTA}</a>`;
+const SAYFA = {
+  hakkinda: ['Hakkında ve iletişim', `<p>Kadrola, kamu personel alımı ilanlarını tek yerde göstermek için hazırlanmış bağımsız bir sitedir.</p><h3>İletişim</h3><p>Yasin Karahan<br>${ILET}</p>`],
+  gizlilik: ['Gizlilik ve KVKK', `<p>Veri sorumlusu: Yasin Karahan (${ILET}). Üyelik verileri Google Firebase üzerinde saklanır. Reklamlar Google AdSense ile gösterilir.</p>`],
+  kosullar: ['Kullanım koşulları', `<p>Kadrola resmî bir kurum değildir. Başvurular ilgili kurumun resmî kanalından yapılır. Sorular için: ${ILET}</p>`]
+};
+const sayfa = k => { const [t, h] = SAYFA[k]; open(`<h2>${t}</h2>${h}`, 'detail'); dlg.scrollTop = 0; };
+function ilanDetay(a) {
+  const b = bilgi(a), k = kadro[a.link] || {};
+  const alt = (b?.k || []).map(([ad, c, d,, metin]) => `<div class="card"><b>${esc(ad)}</b><small>${c ? c + ' kişi' : ''}</small>${metin ? `<details><summary>Şartlar</summary><p>${esc(metin)}</p></details>` : ''}</div>`).join('');
+  const link = (u, t) => safe(u) ? `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
+  open(`<small>${esc(baslik(a.institution))}</small><h2>${esc(baslik(a.title))}</h2><p><span class="tur">${esc(a.type)}</span> Tarih: ${esc(a.date.split('-').reverse().join('.'))}</p><div class="row">${link(a.link, 'Resmî ilanı aç')}<button data-bm="${esc(a.id)}">${followed(a.id) ? 'Takipte ✓' : 'Takibe Al'}</button></div>${!me ? '<p>Kadro tablolarını ve şart analizini görmek için giriş yapın.</p><button class="main" data-act="gateLogin">Giriş yap veya kayıt ol</button>' : `<h3>Kadrolar</h3>${alt || '<p>Bu ilanın kadro tablosu henüz okunmadı.</p>'}<h3>Gizli / Kritik Şart Dedektörü</h3>${tuzakHtml(a)}<h3>Otomatik şart özeti</h3>${sartHtml(a)}`}`, 'detail');
+  dlg.scrollTop = 0;
+}
+function detail(a) { if (a.feed) return ilanDetay(a); open(`<h2>${esc(a.title)}</h2><small>${esc(a.institution)}, ${esc(a.city)}</small><p>${esc(a.notes)}</p>`, 'detail'); }
+let kadoBubbleOpen = false, kadoVoiceOn = false, kadoMessages = [];
+function kadoAdd(role, text) { kadoMessages.push({role,text}); const el = $('#kadoChat'); if (el) { el.innerHTML = kadoMessages.map(m => `<div class="km ${m.role}">${esc(m.text)}</div>`).join(''); el.scrollTop = el.scrollHeight; } }
+function updateMiniKado() { const wrap = $('#miniKado'); if (!wrap) return; wrap.hidden = !ready; if (!kadoMessages.length && ready) kadoAdd('bot', 'Merhaba! Ben Kado. Güncel ilanlar hakkında soru sorabilirsin.'); $('#kadoBubble').hidden = !kadoBubbleOpen; }
+function applyTheme(dark) { document.body.classList.toggle('dark', !!dark); const b = $('#themeBtn'); if (b) b.textContent = dark ? '☀️' : '🌙'; }
+applyTheme(localStorage.getItem('kadrola_theme') === 'dark');
+
+document.addEventListener('click', e => {
+  const sayfaLink = e.target.closest('a[data-sayfa]');
+  if (sayfaLink && location.hostname === 'localhost') { e.preventDefault(); sayfa(sayfaLink.dataset.sayfa); return; }
+  const kart = e.target.closest('.bilet');
+  if (kart && !e.target.closest('button,a,textarea')) return detail(pool().find(x => x.id === kart.dataset.id));
+  const nb = e.target.closest('.top3-item[data-open]'); if (nb) { const x = pool().find(y => y.id === nb.dataset.open); if (x) return detail(x); }
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset, a = pool().find(x => x.id === (d.open || d.edit || d.arch || d.del));
+  if (d.bm) toggle(d.bm);
+  else if (d.open) detail(a);
+  else if (d.tab) { tab = d.tab; renderPanel(); }
+  else if (d.bmf !== undefined) { bmFilter = d.bmf; renderPanel(); }
+  else if (d.cmp) { if (premLocked('karsilastir')) return premiumModal(); cmpIds = cmpIds.includes(d.cmp) ? cmpIds.filter(x => x !== d.cmp) : cmpIds.length >= 3 ? (toast('En fazla 3 ilan'), cmpIds) : [...cmpIds, d.cmp]; render(); }
+  else if (d.act === 'openCmp') openCompareModal();
+  else if (d.act === 'clearCmp') { cmpIds = []; render(); }
+  else if (d.act === 'kadoToggle') { kadoBubbleOpen = !kadoBubbleOpen; updateMiniKado(); }
+  else if (d.act === 'kadoClose') { kadoBubbleOpen = false; updateMiniKado(); }
+  else if (d.kask) { kadoAdd('usr', d.kask); kadoAdd('bot', `Şu an ${pool().length} ilan listeleniyor. Sana Özel sekmesinden profiline göre süzebilirsin.`); }
+  else if (d.act === 'toggleSmartMatch') { if (premLocked('akilliFiltre')) return premiumModal(); if (!me) return authModal(); onlyMyMatch = !onlyMyMatch; renderList(); }
+  else if (d.act === 'toggleTheme') { const next = !document.body.classList.contains('dark'); localStorage.setItem('kadrola_theme', next?'dark':'light'); applyTheme(next); }
+  else if (d.act === 'saveMemo') { localStorage.setItem('kadrola_memo', $('#quickMemo')?.value || ''); toast('Kaydedildi!'); }
+  else if (d.act === 'auth' || d.act === 'gateLogin') me && d.act === 'auth' ? (location.hash='home', run(api.logout())) : authModal();
+  else if (d.duz !== undefined) { duz = d.duz; renderList(); }
+  else if (d.alan !== undefined) { alan = d.alan; renderList(); }
+  else if (d.act === 'google') run(api.google());
+  else if (d.act === 'premium') premiumModal();
+  else if (d.act === 'copyEmail') navigator.clipboard?.writeText(me?.email || '').then(() => toast('Kopyalandı'));
+  else if (d.shopier) window.open(d.shopier, '_blank', 'noopener');
+  else if (d.act === 'loadUsers') loadAdminUsers();
+  else if (d.puid) run(api.setUserPremium(d.puid, Number(d.pdays)).then(loadAdminUsers));
+  else if (d.act === 'close') dlg.close();
+  else if (d.act === 'sil') { if (t.textContent === 'Hesabımı sil') t.textContent = 'Kalıcı silmeyi onayla'; else run(api.removeMe()); }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, v = Object.fromEntries(new FormData(f));
+  if (f.id === 'kadoForm') { const inp = $('#kadoInput'); if (inp?.value.trim()) { kadoAdd('usr', inp.value.trim()); kadoAdd('bot', `Şu an ${pool().length} ilan var.`); inp.value = ''; } }
+  else if (f.id === 'authF') run(e.submitter?.value === 'up' ? api.register(v.email, v.pass, v.name) : api.login(v.email, v.pass));
+  else if (f.id === 'adminF') { for (const k of ['lastMinScore','quota','prevQuota']) v[k] = Number(v[k]); run(api.saveAd(f.dataset.id, {...v, updatedAt:new Date().toISOString()}).then(() => { f.reset(); toast('Kaydedildi'); })); }
+  else if (f.classList.contains('prof')) { for (const k of ['score','branchRank','birthYear']) v[k] = v[k]===''?null:Number(v[k]); run(api.saveUser(v).then(() => { dlg.close(); toast('Profil kaydedildi'); })); }
+});
+document.addEventListener('input', e => { if (e.target.closest('.filters') || e.target.id === 'q') renderList(); if (e.target.id === 'userSearch') renderAdminUsers(); });
+addEventListener('hashchange', route);
+
+const setFeed = (list, info) => {
+  feed = list.map(x => { const [first, ...rest] = x.title.split(' - '); return {feed:true, full:x.title, id:x.link.split('=').pop(), institution:rest.length ? first : '', title:rest.join(' - ') || first, type:x.type, date:x.date, link:x.link, status:'active'}; });
+  $('#iInfo').textContent = info; yeniBul(); render();
+};
+fetch('kadro.json', {cache:'no-store'}).then(r => r.json()).then(j => { kadro = j; render(); }).catch(() => {});
+fetch('icerik.json', {cache:'no-store'}).then(r => r.json()).then(j => { metinler = j; ic = Object.fromEntries(Object.entries(j).map(([k, v]) => [k, v.toLocaleUpperCase('tr')])); render(); }).catch(() => {});
+fetch('pdf.json', {cache:'no-store'}).then(r => r.json()).then(j => { pdfs = j; render(); }).catch(() => {});
+fetch('ilanlar.json', {cache:'no-store'}).then(r => r.json()).then(j => setFeed(j.items, `Kaynak: Kariyer Kapısı. ${j.items.length} ilan, son güncelleme ${new Date(j.updated).toLocaleString('tr-TR')}`)).catch(() => {});
+fetch('duyuru.json', {cache:'no-store'}).then(r => r.json()).then(j => {
+  $('#dInfo').textContent = 'Kaynak: osym.gov.tr';
+  $('#dList').innerHTML = j.filter(x => safe(x.link)).map(x => `<a class="card" href="${esc(x.link)}" target="_blank" rel="noopener"><small>${esc(x.tarih)}</small><b>${esc(x.title)}</b></a>`).join('');
+  if (j[0] && safe(j[0].link)) { $('#son').href = j[0].link; $('#son').innerHTML = `<small>ÖSYM, ${esc(j[0].tarih)}</small><b>${esc(j[0].title)}</b>`; }
+}).catch(() => {});
+
+function onUser(u) {
+  const fresh = u && u.uid !== uid;
+  me = u; uid = u?.uid ?? null; ready = true; render();
+  if (!fresh) return;
+  if (mode === 'auth') { dlg.close(); location.hash = 'panel'; }
+  if (pending) { const id = pending; pending = null; if (!followed(id)) toggle(id); }
+}
+const onData = d => { data = d.filter(a => !String(a.period).includes('örnek')); render(); };
+$('#demo').hidden = !DEMO;
+const yok = async () => { throw Error('Giriş servisi yüklenemedi.'); };
+api = {login:yok, register:yok, google:yok, logout:yok, saveUser:yok, removeMe:yok};
+try { api = DEMO ? demoApi(onUser, onData) : await fbApi(onUser, onData); api.start(); } catch (e) { onUser(null); }
+</script>
+
+<script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+  import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const VAPID_KEY = "BC6g4WF3wGbQofoRRve7ORY61ltYDaJoBHX89hA3BkNqyauVQRD0FdZUBLtLD5i7fPiYiiTjlLAn1uxs3GKRPgI";
+
+  async function initPushNotifications() {
+    if (!("Notification" in window) || !("serviceWorker" in navigator)) return;
+    try {
+      const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') return;
+
+      const app = getApps().length ? getApps()[0] : initializeApp(window.firebaseConfig);
+      const messaging = getMessaging(app);
+      const token = await getToken(messaging, {
+        vapidKey: VAPID_KEY,
+        serviceWorkerRegistration: reg
+      });
+
+      if (token) {
+        localStorage.setItem('kadrola_fcm_token', token);
+        const db = getFirestore(app);
+        await setDoc(doc(db, "fcm_tokens", token), {
+          token,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      }
+    } catch (err) {
+      console.warn("Bildirim kurulum hatası:", err);
+    }
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(initPushNotifications, 4000);
+  });
+</script>
+</body>
+</html>
